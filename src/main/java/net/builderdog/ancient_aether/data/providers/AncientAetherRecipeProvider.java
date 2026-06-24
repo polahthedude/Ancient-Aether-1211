@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.data.providers;
+﻿package net.builderdog.ancient_aether.data.providers;
 
 import com.aetherteam.aether.data.providers.AetherRecipeProvider;
 import com.aetherteam.aether.recipe.builder.BiomeParameterRecipeBuilder;
@@ -97,7 +97,7 @@ public abstract class AncientAetherRecipeProvider extends AetherRecipeProvider {
                         Ingredient.of(ItemTags.TRIMMABLE_ARMOR),
                         Ingredient.of(ItemTags.TRIM_MATERIALS), RecipeCategory.MISC)
                 .unlocks("smithing_templates",
-                        has(armorTrim)).save(consumer, new ResourceLocation(id, getItemName(armorTrim) + "_smithing_trim"));
+                        has(armorTrim)).save(consumer, ResourceLocation.fromNamespaceAndPath(id, getItemName(armorTrim) + "_smithing_trim"));
     }
 
     protected BiomeParameterRecipeBuilder swetBallConversionWithProperties(Block result, Map<Property<?>, Comparable<?>> resultProperties, Block ingredient, TagKey<Biome> tagKey) {

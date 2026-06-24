@@ -6,6 +6,6 @@ import net.minecraft.world.item.HoeItem;
 
 public class DivineHoeItem extends HoeItem implements DivineTool {
     public DivineHoeItem() {
-        super(AncientAetherItemTiers.DIVINE, -3, 0, new Properties());
+        super(AncientAetherItemTiers.DIVINE, new Properties().attributes(HoeItem.createAttributes(AncientAetherItemTiers.DIVINE, -3.0F, 0.0F)));
     }
 }

@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.world.structure.jigsaw;
+﻿package net.builderdog.ancient_aether.world.structure.jigsaw;
 
 import com.aetherteam.aether.AetherTags;
 import com.mojang.serialization.Codec;
@@ -135,7 +135,7 @@ public class BuriedJigsawStructure extends Structure {
                 generator.getBaseColumn(maxX, minZ, heightAccessor, random),
                 generator.getBaseColumn(maxX, maxZ, heightAccessor, random)
         };
-        int roomHeight = checkRoomHeight(templateManager, new ResourceLocation(AncientAether.MODID, "buried_jigsaw_spawn_radius"));
+        int roomHeight = checkRoomHeight(templateManager, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "buried_jigsaw_spawn_radius"));
         int height = heightAccessor.getMinBuildHeight();
         int maxHeight = heightAccessor.getMaxBuildHeight() - belowTop;
         int thickness = roomHeight + 16;

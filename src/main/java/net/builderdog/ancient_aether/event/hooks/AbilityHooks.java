@@ -13,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -92,9 +91,12 @@ public class AbilityHooks {
                 if (source instanceof LivingEntity livingEntity) {
                     ItemStack stack = livingEntity.getMainHandItem();
                     if ((target.getType().getDescriptionId().startsWith("entity.ancient_aether") && !target.getType().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY))) {
-                        if (!stack.isEmpty() && !stack.getAttributeModifiers(EquipmentSlot.MAINHAND).isEmpty() && !stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE).isEmpty()) {
-                            double value = stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE).stream().mapToDouble(AttributeModifier::getAmount).sum();
-                            if (value > livingEntity.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) && !stack.getItem().getDescriptionId().startsWith("item.ancient_aether.")) {
+                        if (!stack.isEmpty() && !stack.getItem().getDescriptionId().startsWith("item.ancient_aether.")) {
+                            double[] attackDamage = {0};
+                            stack.forEachModifier(EquipmentSlot.MAINHAND, (attr, mod) -> {
+                                if (attr == Attributes.ATTACK_DAMAGE) attackDamage[0] += mod.amount();
+                            });
+                            if (attackDamage[0] > livingEntity.getAttributeBaseValue(Attributes.ATTACK_DAMAGE)) {
                                 damage = (float) pow;
                             }
                         }
@@ -116,10 +118,12 @@ public class AbilityHooks {
                 if ((source.getType().getDescriptionId().startsWith("entity.ancient_aether") && !source.getType().is(AetherTags.Entities.TREATED_AS_VANILLA_ENTITY))) {
                     for (ItemStack stack : target.getArmorSlots()) {
                         if (stack.getItem() instanceof ArmorItem armorItem && !stack.getItem().getDescriptionId().startsWith("item.ancient_aether.")) {
-                            if (!stack.getAttributeModifiers(armorItem.getEquipmentSlot()).isEmpty() && !stack.getAttributeModifiers(armorItem.getEquipmentSlot()).get(Attributes.ARMOR).isEmpty()) {
-                                double value = stack.getAttributeModifiers(armorItem.getEquipmentSlot()).get(Attributes.ARMOR).stream().mapToDouble((attributeModifier) -> attributeModifier.getAmount() / 15).sum();
-                                damage += value;
-                            }
+                            EquipmentSlot armorSlot = armorItem.getEquipmentSlot();
+                            double[] armorValue = {0};
+                            stack.forEachModifier(armorSlot, (attr, mod) -> {
+                                if (attr == Attributes.ARMOR) armorValue[0] += mod.amount() / 15.0;
+                            });
+                            if (armorValue[0] > 0) damage += armorValue[0];
                         }
                     }
                 }

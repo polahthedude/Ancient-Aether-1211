@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.data.resources.registries;
+﻿package net.builderdog.ancient_aether.data.resources.registries;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.block.AncientAetherBlocks;
@@ -21,7 +21,7 @@ public class AncientAetherTrimMaterials {
     public static final ResourceKey<TrimMaterial> ATMOSINE = createKey("atmosine");
 
     private static ResourceKey<TrimMaterial> createKey(String name) {
-        return ResourceKey.create(Registries.TRIM_MATERIAL, new ResourceLocation(AncientAether.MODID, name));
+        return ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, name));
     }
 
     public static void bootstrap(BootstapContext<TrimMaterial> context) {

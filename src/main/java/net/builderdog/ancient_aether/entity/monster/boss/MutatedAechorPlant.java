@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.entity.monster.boss;
+﻿package net.builderdog.ancient_aether.entity.monster.boss;
 
 import com.aetherteam.aether.block.AetherBlocks;
 import com.aetherteam.aether.effect.AetherEffects;
@@ -284,13 +284,13 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
     @Nullable
     @Override
     public ResourceLocation getBossBarTexture() {
-        return AncientAetherConfig.CLIENT.custom_boss_bars.get() ? new ResourceLocation(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant_custom.png") : new ResourceLocation(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant.png");
+        return AncientAetherConfig.CLIENT.custom_boss_bars.get() ? ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant_custom.png") : ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant.png");
     }
 
     @Nullable
     @Override
     public ResourceLocation getBossBarBackgroundTexture() {
-        return AncientAetherConfig.CLIENT.custom_boss_bars.get() ? new ResourceLocation(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant_background_custom.png") : new ResourceLocation(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant_background.png");
+        return AncientAetherConfig.CLIENT.custom_boss_bars.get() ? ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant_background_custom.png") : ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/boss_bar/mutated_aechor_plant_background.png");
     }
 
     @Override

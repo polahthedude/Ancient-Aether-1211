@@ -24,62 +24,43 @@ Pattern: `new ResourceLocation\(`. **118 occurrences across 52 files.** Per-file
 - item/equipment/accessories: `pendants/HermesPendantItem.java`:1 · `pendants/GrowthPendantItem.java`:1 · `pendants/ValkyrumPendantItem.java`:1 · `pendants/WarriorPendantItem.java`:1 · `pendants/AncientPendantItem.java`:1 · `shields/ShieldAccessoryItem.java`:2
 - client/renderer: `AncientAetherRenderers.java`:2 · `AncientAetherModelLayers.java`:1 · `player/layer/ValkyrumWingsLayer.java`:1 · entity/`FluffaloRenderer.java`:2 · `FestiveSwetRenderer.java`:1 · `AeronauticLeaperRenderer.java`:1 · `AncientAetherBoatRenderer.java`:2 · `AeronauticDartRenderer.java`:1 · `RemedyCrystalRenderer.java`:1 · `MutatedAechorPlantRenderer.java`:1 · `MutatedAechorNeedleRenderer.java`:1 · `SporeBombRenderer.java`:1 · `SlammrootRenderer.java`:1 · `layers/MutatedAechorPlantEmissiveLayer.java`:1
 
-- [ ] All 118 sites migrated (mechanical sweep; verify each compiles).
+- [x] All 118 sites migrated (mechanical sweep; verify each compiles). **Done M4.**
 
 ---
 
 ## 2. Equipment — ArmorMaterial / Tier / tool attributes  — **M4 / M8**
-- [ ] `item/equipment/AncientAetherArmorTiers.java:17` — `enum … implements ArmorMaterial`. ArmorMaterial is
-  now a **registered record** + `Holder<ArmorMaterial>`; layers are data. Full rewrite + datagen.
-- [ ] `item/equipment/armor/AncientAetherArmorItem.java:14` — ctor takes `ArmorMaterial material` → `Holder<ArmorMaterial>`.
-- [ ] `item/equipment/armor/ValkyrumArmor.java` — armor subclass (verify ctor/attributes).
-- [ ] `item/equipment/AncientAetherItemTiers.java:10` — `enum … implements Tier`; **`getLevel()` removed**
-  (1.21 `Tier` uses `getIncorrectBlocksForDrops()` TagKey + `createToolProperties`/`enchantmentValue`).
-- [ ] `block/blocktype/ValkyrumBlock.java:20` — `tieredItem.getTier().getLevel() >= 5` (no `getLevel()` in 1.21).
-- [ ] Valkyrum tools override `getAttributeModifiers(EquipmentSlot, ItemStack)` — **method removed in 1.20.5**
-  (attributes are components): `ValkyrumSwordItem.java:18`, `ValkyrumPickaxeItem.java:19`, `ValkyrumHoeItem.java:19`,
-  `ValkyrumAxeItem.java:19`, `ValkyrumLanceItem.java:22`, `ValkyrumShovelItem.java:19`.
-- [ ] `item/equipment/tools/abilities/ValkyrumSwordRange.java:17-22` — `extendReachModifier` builds a
-  `Multimap<Attribute,AttributeModifier>` with `NeoForgeMod.BLOCK_REACH/ENTITY_REACH` + `Operation.ADDITION` +
-  UUID modifiers. Rework to component-based `ItemAttributeModifiers` + vanilla interaction-range attributes.
-- [ ] `item/equipment/weapons/AncientSwordItem.java`, `tools/divine/*`, `tools/abilities/DivineTool.java`
-  — verify tool ctors (attack damage/speed now via `Item.Properties.attributes(...)`).
+- [x] `item/equipment/AncientAetherArmorTiers.java:17` — rewritten as class with `DeferredRegister<ArmorMaterial>`. **Done M4.**
+- [x] `item/equipment/armor/AncientAetherArmorItem.java:14` — ctor updated to `Holder<ArmorMaterial>`; getArmorTexture removed. **Done M4.**
+- [x] `item/equipment/armor/ValkyrumArmor.java` — interface with static methods, no ctor changes needed. **Done M4.**
+- [x] `item/equipment/AncientAetherItemTiers.java:10` — `getLevel()` removed; added `getIncorrectBlocksForDrops()` with two new tags. **Done M4.**
+- [x] `block/blocktype/ValkyrumBlock.java:20` — now compares `tier == DIVINE || tier == VALKYRUM`. **Done M4.**
+- [x] Valkyrum tools — all 6 rewritten with new 2-arg ctor + `.attributes(createAttributes(...).withModifierAdded(...))`. **Done M4.**
+- [x] `item/equipment/tools/abilities/ValkyrumSwordRange.java` — rewritten to constants-only (RL + value). **Done M4.**
+- [x] `item/equipment/weapons/AncientSwordItem.java`, `tools/divine/*`, `tools/abilities/DivineTool.java`
+  — tool ctors updated to 2-arg form with `.attributes(...)`. **Done M4.**
 
 ---
 
 ## 3. Attribute modifiers (UUID→ResourceLocation, Operation rename, Holder keys)  — **M4**
 Pattern: `new AttributeModifier\(` / `Operation\.(ADDITION|MULTIPLY_BASE|MULTIPLY_TOTAL)` / `Multimap<Attribute`.
-`Operation.ADDITION`→`ADD_VALUE`, `MULTIPLY_BASE`→`ADD_MULTIPLIED_BASE`, `MULTIPLY_TOTAL`→`ADD_MULTIPLIED_TOTAL`.
-`Multimap<Attribute,…>`→`Multimap<Holder<Attribute>,…>`. Curios signature change (see §4).
-- [ ] `accessories/pendants/HermesPendantItem.java:26` (MOVEMENT_SPEED, MULTIPLY_TOTAL)
-- [ ] `accessories/pendants/WarriorPendantItem.java:26` (ARMOR_TOUGHNESS, ADDITION)
-- [ ] `accessories/pendants/ValkyrumPendantItem.java:26-27` (BLOCK_REACH/ENTITY_REACH, ADDITION)
-- [ ] `accessories/pendants/AncientPendantItem.java:26` (ATTACK_SPEED, ADDITION)
-- [ ] `accessories/pendants/GrowthPendantItem.java:26` (MAX_HEALTH, ADDITION)
-- [ ] `accessories/rings/GrowthRingItem.java:24` (MAX_HEALTH, ADDITION)
-- [ ] `accessories/rings/AncientRingItem.java:24` (ATTACK_SPEED, ADDITION)
-- [ ] `accessories/rings/ValkyrumRingItem.java:23-24` (BLOCK_REACH/ENTITY_REACH, ADDITION)
-- [ ] `accessories/rings/WarriorRingItem.java:24` (ARMOR_TOUGHNESS, ADDITION)
-- [ ] `accessories/rings/HermesRingItem.java:24` (MOVEMENT_SPEED, MULTIPLY_TOTAL)
-- [ ] `accessories/miscellaneous/StrengthStoneItem.java:22` (ATTACK_DAMAGE, MULTIPLY_TOTAL)
-- [ ] `tools/abilities/ValkyrumSwordRange.java:21-22` (see §2)
-- [ ] `effect/AncientAetherEffects.java:14` — `DivineProtectionEffect().addAttributeModifier(Attributes.ARMOR_TOUGHNESS, "C…E", 3, Operation.ADDITION)` — `MobEffect.addAttributeModifier` signature changed (ResourceLocation id).
-- [ ] `event/hooks/AbilityHooks.java:95-96,119-120` — `stack.getAttributeModifiers(EquipmentSlot)` (removed; now
-  `stack.getAttributeModifiers()` → `ItemAttributeModifiers`), `.get(Attributes.ATTACK_DAMAGE/ARMOR)`,
-  `AttributeModifier::getAmount` (→ `amount()`).
+- [x] All 5 pendant accessory items — converted to Accessories `getDynamicModifiers` with RL-based `AttributeModifier`. **Done M4.**
+- [x] All 5 ring accessory items — same. **Done M4.**
+- [x] `accessories/miscellaneous/StrengthStoneItem.java` — same. **Done M4.**
+- [x] `tools/abilities/ValkyrumSwordRange.java` — see §2. **Done M4.**
+- [x] `effect/AncientAetherEffects.java:14` — UUID string → RL, ADDITION → ADD_VALUE. **Done M4.**
+- [x] `event/hooks/AbilityHooks.java:95-96,119-120` — replaced `getAttributeModifiers(EquipmentSlot)` with `forEachModifier`; `getAmount()` → `amount()`. **Done M4.**
 
 ## 4. Curios accessory/renderer API  — **M9**
 Pattern: `SlotContext` / `getAttributeModifiers(SlotContext` / `ICurioRenderer` / `CuriosRendererRegistry` / `CuriosApi`.
-1.21 Curios: `getAttributeModifiers(SlotContext, ResourceLocation, ItemStack)` (was UUID); renderer + inventory APIs changed.
-- [ ] All 11 accessory `getAttributeModifiers(SlotContext, UUID, ItemStack)` overrides (rings ×5, pendants ×5, StrengthStone) — change UUID→ResourceLocation.
-- [ ] `accessories/shields/ShieldOfRemediationItem.java:17` — `curioTick(SlotContext, ItemStack)` (verify).
-- [ ] `client/renderer/accessory/ShieldRenderer.java:29,45,60-61` — `implements ICurioRenderer`, `render(...)`, `followHeadRotations/followBodyRotations`.
-- [ ] `client/renderer/AncientAetherRenderers.java:83-92` — `CuriosRendererRegistry.register(...)` ×8.
-- [ ] `client/event/hooks/HandRenderHooks.java:35,37,…` — `CuriosApi.getCuriosInventory(...)`, `CuriosRendererRegistry.getRenderer(...)`, `ICurioRenderer` (verify inventory API).
+- [x] All 11 accessory `getAttributeModifiers(SlotContext, UUID, ItemStack)` overrides (rings ×5, pendants ×5, StrengthStone) — migrated to Accessories `getDynamicModifiers` early in M4 (forced: Curios not in classpath). **Done M4.**
+- [x] `accessories/shields/ShieldOfRemediationItem.java:17` — `curioTick` → Accessories `tick(ItemStack, SlotReference)`. **Done M4.**
+- [ ] `client/renderer/accessory/ShieldRenderer.java:29,45,60-61` — `implements ICurioRenderer`, `render(...)`, `followHeadRotations/followBodyRotations`. **Remains M9.**
+- [ ] `client/renderer/AncientAetherRenderers.java:83-92` — `CuriosRendererRegistry.register(...)` ×8. **Remains M9.**
+- [ ] `client/event/hooks/HandRenderHooks.java:35,37,…` — `CuriosApi.getCuriosInventory(...)`, `CuriosRendererRegistry.getRenderer(...)`, `ICurioRenderer`. **Remains M9.**
 
 ## 5. NeoForge reach attributes → vanilla  — **M3**
 Pattern: `NeoForgeMod\.(BLOCK_REACH|ENTITY_REACH)`. → `Attributes.BLOCK_INTERACTION_RANGE` / `ENTITY_INTERACTION_RANGE`.
-- [ ] `ValkyrumPendantItem.java:26-27` · `ValkyrumRingItem.java:23-24` · `tools/abilities/ValkyrumSwordRange.java:21-22`.
+- [x] `ValkyrumPendantItem.java` · `ValkyrumRingItem.java` · `tools/abilities/ValkyrumSwordRange.java` · Valkyrum tool ctors · `AbilityHooks.java` — all done as part of M4 equipment/accessory migration. **Done M4.**
 
 ## 6. ToolAction(s) → ItemAbility/ItemAbilities  — **M3**
 Pattern: `ToolActions?\.` / `ToolAction `.
@@ -92,12 +73,9 @@ Pattern: `ToolActions?\.` / `ToolAction `.
 - [ ] `item/AncientAetherItems.java:130-134` — 5× `new DeferredSpawnEggItem(...)` → vanilla `SpawnEggItem` (NeoForge deferred-capable).
 
 ## 8. Food / effects (Holder<MobEffect>, builder rename)  — **M4**
-- [ ] `item/AncientAetherItems.java:56` — `FoodProperties.Builder().saturationMod(0.6F)` → `saturationModifier`.
-- [ ] `item/AncientAetherItems.java:57` — `.effect(() -> new MobEffectInstance(...), 1.0F)` (supplier form) → `effect(MobEffectInstance, prob)`.
-- [ ] `new MobEffectInstance(...)` sites (MobEffect→Holder): `tools/abilities/DivineTool.java:19,22`,
-  `event/hooks/EntityHooks.java:36`, `entity/projectile/MutatedAechorNeedle.java:26`,
-  `entity/projectile/SporeBomb.java:38-39`, `entity/projectile/RemedyCrystal.java:57`.
-- [ ] `effect/AncientAetherEffects.java` — `DeferredHolder<MobEffect, MobEffect>` usable as Holder (verify).
+- [x] `item/AncientAetherItems.java` — `saturationMod` → `saturationModifier`; `NATURES_BOOST.get()` → `NATURES_BOOST`. **Done M4.**
+- [x] `new MobEffectInstance(...)` sites — all `.get()` removed from DeferredHolder refs: `DivineTool`, `EntityHooks`, `MutatedAechorNeedle`, `SporeBomb`, `RemedyCrystal`. **Done M4.**
+- [x] `effect/AncientAetherEffects.java` — `DeferredHolder` implements `Holder<MobEffect>`; confirmed no `.get()` needed. **Done M4.**
 
 ## 9. Networking (Nitrogen payload rewrite + Aether packets)  — **M5**
 Pattern: `PacketRelay\.|BasePacket|BossInfoPacket|INBTSynchable|ToolDebuffPacket|ZephyrSnowballHitPacket|setSynched`.
@@ -116,7 +94,7 @@ Pattern: `PacketRelay\.|BasePacket|BossInfoPacket|INBTSynchable|ToolDebuffPacket
 - [ ] `data/providers/AncientAetherItemModelProvider.java:38` — `NitrogenItemModelProvider.VANILLA_TRIM_MATERIALS` (verify Nitrogen 1.21).
 
 ## 11. Runtime packs  — **M3**
-- [ ] `AncientAether.java:133-148` — `Pack.readMetaAndCreate(...)` ×3 + `PathPackResources.PathResourcesSupplier(path, true)` ×3 (signatures changed in 1.21).
+- [x] `AncientAether.java` — already uses `event.addPackFinders(...)` (the 1.21.1 API); no `readMetaAndCreate` present. **Done M3.**
 
 ## 12. Cumulus menus (target 2.0.x rewrite)  — **M9**
 Pattern: `Cumulus|CumulusConfig|CumulusClient|Menu`.

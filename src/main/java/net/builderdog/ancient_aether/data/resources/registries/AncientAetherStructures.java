@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.data.resources.registries;
+﻿package net.builderdog.ancient_aether.data.resources.registries;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.minecraft.core.HolderGetter;
@@ -21,7 +21,7 @@ public class AncientAetherStructures {
     public static final ResourceKey<Structure> ANCIENT_DUNGEON = createKey("ancient_dungeon");
 
     private static ResourceKey<Structure> createKey(String name) {
-        return ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(AncientAether.MODID, name));
+        return ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, name));
     }
 
     public static void bootstrap(BootstapContext<Structure> context) {

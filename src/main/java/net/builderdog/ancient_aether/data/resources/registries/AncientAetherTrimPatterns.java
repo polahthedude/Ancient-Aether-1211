@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.data.resources.registries;
+﻿package net.builderdog.ancient_aether.data.resources.registries;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.item.AncientAetherItems;
@@ -25,7 +25,7 @@ public class AncientAetherTrimPatterns extends TrimPatterns {
     public static final ResourceKey<TrimPattern> ANCIENT = createKey("ancient");
 
     private static ResourceKey<TrimPattern> createKey(String name) {
-        return ResourceKey.create(Registries.TRIM_PATTERN, new ResourceLocation(AncientAether.MODID, name));
+        return ResourceKey.create(Registries.TRIM_PATTERN, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, name));
     }
 
     public static void bootstrap(BootstapContext<TrimPattern> context) {

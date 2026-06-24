@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.block.blocktype;
+﻿package net.builderdog.ancient_aether.block.blocktype;
 
 import net.builderdog.ancient_aether.advancement.AncientAetherTriggers;
 import net.builderdog.ancient_aether.block.AncientAetherBlocks;
@@ -40,7 +40,7 @@ public class ObeliskBlock extends Block {
         int z = pos.getZ();
 
         if (player instanceof ServerPlayer serverPlayer && serverPlayer.level() instanceof ServerLevel
-                && serverPlayer.getAdvancements().getOrStartProgress(Objects.requireNonNull(serverPlayer.server.getAdvancements().get(new ResourceLocation("aether:gold_dungeon")))).isDone()) {
+                && serverPlayer.getAdvancements().getOrStartProgress(Objects.requireNonNull(serverPlayer.server.getAdvancements().get(ResourceLocation.parse("aether:gold_dungeon")))).isDone()) {
             if (serverPlayer.getMainHandItem().getItem() == AncientAetherItems.ANCIENT_RUNE.get()) {
                 ItemStack stack = player.getMainHandItem();
                 AncientAetherTriggers.OBELISK_ACTIVATION.get().trigger(serverPlayer, serverPlayer.getMainHandItem());

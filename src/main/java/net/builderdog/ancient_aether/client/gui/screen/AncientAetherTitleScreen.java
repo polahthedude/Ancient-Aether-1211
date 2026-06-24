@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.client.gui.screen;
+﻿package net.builderdog.ancient_aether.client.gui.screen;
 
 import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.client.AetherSoundEvents;
@@ -32,11 +32,11 @@ import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings("unchecked")
 public class AncientAetherTitleScreen extends TitleScreen implements TitleScreenBehavior {
-    private static final ResourceLocation PANORAMA_OVERLAY = new ResourceLocation("textures/gui/title/background/panorama_overlay.png");
-    private static final ResourceLocation ANCIENT_AETHER_LOGO = new ResourceLocation(AncientAether.MODID, "textures/gui/title/ancient_aether.png");
-    private static final ResourceLocation THE_AETHER_LOGO = new ResourceLocation(AncientAether.MODID, "textures/gui/title/the_aether.png");
+    private static final ResourceLocation PANORAMA_OVERLAY = ResourceLocation.withDefaultNamespace("textures/gui/title/background/panorama_overlay.png");
+    private static final ResourceLocation ANCIENT_AETHER_LOGO = ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/title/ancient_aether.png");
+    private static final ResourceLocation THE_AETHER_LOGO = ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/title/the_aether.png");
     public static final Music MENU = new Music(AetherSoundEvents.MUSIC_MENU, 20, 600, true);
-    private final PanoramaRenderer panorama = new PanoramaRenderer(new CubeMap(new ResourceLocation(AncientAether.MODID, "textures/gui/title/panorama/panorama")));
+    private final PanoramaRenderer panorama = new PanoramaRenderer(new CubeMap(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/title/panorama/panorama")));
     private AncientAetherModUpdateIndicator modUpdateNotification;
     private boolean alignedLeft;
     private int rows;

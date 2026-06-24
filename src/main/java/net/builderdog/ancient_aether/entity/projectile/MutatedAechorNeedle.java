@@ -23,9 +23,9 @@ public class MutatedAechorNeedle extends AbstractDart {
 
     protected void doPostHurtEffects(@NotNull LivingEntity entity) {
         super.doPostHurtEffects(entity);
-        entity.addEffect(new MobEffectInstance(AetherEffects.INEBRIATION.get(), 250, 0, false, false, true));
-        if (entity.hasEffect(AetherEffects.REMEDY.get())) {
-            entity.removeEffect(AetherEffects.REMEDY.get());
+        entity.addEffect(new MobEffectInstance(AetherEffects.INEBRIATION, 250, 0, false, false, true));
+        if (entity.hasEffect(AetherEffects.REMEDY)) {
+            entity.removeEffect(AetherEffects.REMEDY);
         }
     }
 }

@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.entity.miscellaneous;
+﻿package net.builderdog.ancient_aether.entity.miscellaneous;
 
 import com.aetherteam.aether.entity.miscellaneous.SkyrootBoatBehavior;
 import net.builderdog.ancient_aether.AncientAether;
@@ -89,9 +89,9 @@ public class AncientAetherBoat extends Boat implements SkyrootBoatBehavior {
 
         public ResourceLocation getTexture(boolean hasChest) {
             if (hasChest) {
-                return new ResourceLocation(AncientAether.MODID, "textures/entity/miscellaneous/chest_boat/" + name + ".png");
+                return ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/entity/miscellaneous/chest_boat/" + name + ".png");
             }
-            return new ResourceLocation(AncientAether.MODID, "textures/entity/miscellaneous/boat/" + name + ".png");
+            return ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/entity/miscellaneous/boat/" + name + ".png");
         }
 
         public String getModelLocation() {

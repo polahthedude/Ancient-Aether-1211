@@ -18,6 +18,7 @@ import net.builderdog.ancient_aether.event.listeners.ability.ToolAbilityListener
 import net.builderdog.ancient_aether.event.listeners.ability.WeaponAbilityListener;
 import net.builderdog.ancient_aether.item.AncientAetherCreativeModeTabs;
 import net.builderdog.ancient_aether.item.AncientAetherItems;
+import net.builderdog.ancient_aether.item.equipment.AncientAetherArmorTiers;
 import net.builderdog.ancient_aether.world.biome.AncientAetherRegion;
 import net.builderdog.ancient_aether.world.biome.AncientAetherSurfaceRules;
 import net.builderdog.ancient_aether.world.density.AncientAetherDensityFunctionTypes;
@@ -57,6 +58,7 @@ public class AncientAether {
         DeferredRegister<?>[] registers = {
                 AncientAetherBlocks.BLOCKS,
                 AncientAetherItems.ITEMS,
+                AncientAetherArmorTiers.ARMOR_MATERIALS,
                 AncientAetherBlockEntityTypes.BLOCK_ENTITY_TYPES,
                 AncientAetherEntityTypes.ENTITY_TYPES,
                 AncientAetherEffects.EFFECTS,
@@ -95,7 +97,7 @@ public class AncientAether {
             AncientAetherBlocks.registerFlammability();
             registerDispenserBehaviors();
 
-            Regions.register(new AncientAetherRegion(new ResourceLocation(MODID, "ancient_aether"), AncientAetherConfig.COMMON.ancient_aether_region_weight.get()));
+            Regions.register(new AncientAetherRegion(ResourceLocation.fromNamespaceAndPath(MODID, "ancient_aether"), AncientAetherConfig.COMMON.ancient_aether_region_weight.get()));
             SurfaceRuleManager.addSurfaceRules(AetherRuleCategory.THE_AETHER, MODID, AncientAetherSurfaceRules.makeRules());
         });
     }

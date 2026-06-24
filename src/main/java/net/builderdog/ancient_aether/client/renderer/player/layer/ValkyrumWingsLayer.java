@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.client.renderer.player.layer;
+﻿package net.builderdog.ancient_aether.client.renderer.player.layer;
 
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.client.renderer.entity.model.ValkyrieWingsModel;
@@ -20,7 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
 public class ValkyrumWingsLayer<T extends Player, M extends PlayerModel<T>> extends RenderLayer<T, M> {
-    private static final ResourceLocation WINGS_TEXTURE = new ResourceLocation(AncientAether.MODID, "textures/models/valkyrum_wings.png");
+    private static final ResourceLocation WINGS_TEXTURE = ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/models/valkyrum_wings.png");
     private final ValkyrieWingsModel<Player> wings;
 
     public ValkyrumWingsLayer(RenderLayerParent<T, M> entityRenderer, EntityModelSet modelSet) {

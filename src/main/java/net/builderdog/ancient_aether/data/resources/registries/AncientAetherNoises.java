@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.data.resources.registries;
+﻿package net.builderdog.ancient_aether.data.resources.registries;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.minecraft.core.registries.Registries;
@@ -21,7 +21,7 @@ public class AncientAetherNoises {
     public static final ResourceKey<NormalNoise.NoiseParameters> VALKYRIE_CLAY = createKey("valkyrie_clay");
 
     private static ResourceKey<NormalNoise.NoiseParameters> createKey(String name) {
-        return ResourceKey.create(Registries.NOISE, new ResourceLocation(AncientAether.MODID, name));
+        return ResourceKey.create(Registries.NOISE, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, name));
     }
 
     public static void bootstrap(BootstapContext<NormalNoise.NoiseParameters> context) {

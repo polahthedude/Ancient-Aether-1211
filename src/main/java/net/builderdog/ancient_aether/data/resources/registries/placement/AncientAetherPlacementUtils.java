@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.data.resources.registries.placement;
+﻿package net.builderdog.ancient_aether.data.resources.registries.placement;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.minecraft.core.Holder;
@@ -21,7 +21,7 @@ public class AncientAetherPlacementUtils {
     }
 
     static ResourceKey<PlacedFeature> createKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(AncientAether.MODID, name));
+        return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, name));
     }
 
     static void register(BootstapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {

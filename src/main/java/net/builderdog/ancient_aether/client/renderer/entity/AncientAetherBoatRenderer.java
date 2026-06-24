@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.client.renderer.entity;
+﻿package net.builderdog.ancient_aether.client.renderer.entity;
 
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -39,8 +39,8 @@ public class AncientAetherBoatRenderer<T extends AncientAetherBoat> extends Enti
 
     private ListModel<Boat> createBoatModel(EntityRendererProvider.Context renderer, AncientAetherBoat.Type type, boolean hasChest) {
         ModelLayerLocation modelLayerLocation = hasChest ?
-                new ModelLayerLocation(new ResourceLocation(AncientAether.MODID, type.getChestModelLocation()), "main")
-                : new ModelLayerLocation(new ResourceLocation(AncientAether.MODID, type.getModelLocation()), "main");
+                new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, type.getChestModelLocation()), "main")
+                : new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, type.getModelLocation()), "main");
         ModelPart modelPart = renderer.bakeLayer(modelLayerLocation);
         return hasChest ? new ChestBoatModel(modelPart) : new BoatModel(modelPart);
     }

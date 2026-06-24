@@ -1,4 +1,4 @@
-package net.builderdog.ancient_aether.client.gui.screen;
+﻿package net.builderdog.ancient_aether.client.gui.screen;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
 public class AncientAetherModUpdateIndicator extends TitleScreenModUpdateIndicator {
-    private static final ResourceLocation VERSION_CHECK_ICONS = new ResourceLocation(NeoForgeVersion.MOD_ID, "textures/gui/version_check_icons.png");
+    private static final ResourceLocation VERSION_CHECK_ICONS = ResourceLocation.fromNamespaceAndPath(NeoForgeVersion.MOD_ID, "textures/gui/version_check_icons.png");
     private final AncientAetherTitleScreen screen;
     @Nullable
     private VersionChecker.Status showNotification = null;
