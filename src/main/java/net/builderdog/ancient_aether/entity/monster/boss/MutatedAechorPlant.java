@@ -8,7 +8,7 @@ import com.aetherteam.aether.entity.monster.Cockatrice;
 import com.aetherteam.aether.event.AetherEventDispatch;
 import com.aetherteam.aether.network.packet.clientbound.BossInfoPacket;
 import com.aetherteam.nitrogen.entity.BossRoomTracker;
-import com.aetherteam.nitrogen.network.PacketRelay;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.AncientAetherConfig;
 import net.builderdog.ancient_aether.block.AncientAetherBlocks;
@@ -367,7 +367,7 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
     @Override
     public void startSeenByPlayer(@NotNull ServerPlayer player) {
         super.startSeenByPlayer(player);
-        PacketRelay.sendToPlayer(new BossInfoPacket.Display(bossFight.getId(), getId()), player);
+        PacketDistributor.sendToPlayer(player, new BossInfoPacket.Display(bossFight.getId(), getId()));
         if (getDungeon() == null || getDungeon().isPlayerTracked(player)) {
             bossFight.addPlayer(player);
             AetherEventDispatch.onBossFightPlayerAdd(this, getDungeon(), player);
@@ -377,7 +377,7 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
     @Override
     public void stopSeenByPlayer(@NotNull ServerPlayer player) {
         super.stopSeenByPlayer(player);
-        PacketRelay.sendToPlayer(new BossInfoPacket.Remove(bossFight.getId(), getId()), player);
+        PacketDistributor.sendToPlayer(player, new BossInfoPacket.Remove(bossFight.getId(), getId()));
         bossFight.removePlayer(player);
         AetherEventDispatch.onBossFightPlayerRemove(this, getDungeon(), player);
     }

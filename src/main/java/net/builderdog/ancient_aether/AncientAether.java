@@ -19,6 +19,7 @@ import net.builderdog.ancient_aether.event.listeners.ability.WeaponAbilityListen
 import net.builderdog.ancient_aether.item.AncientAetherCreativeModeTabs;
 import net.builderdog.ancient_aether.item.AncientAetherItems;
 import net.builderdog.ancient_aether.item.equipment.AncientAetherArmorTiers;
+import net.builderdog.ancient_aether.network.packet.AncientAetherPlayerSyncPacket;
 import net.builderdog.ancient_aether.world.biome.AncientAetherRegion;
 import net.builderdog.ancient_aether.world.biome.AncientAetherSurfaceRules;
 import net.builderdog.ancient_aether.world.density.AncientAetherDensityFunctionTypes;
@@ -41,6 +42,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import teamrazor.aeroblender.aether.AetherRuleCategory;
 import terrablender.api.Regions;
@@ -54,6 +56,7 @@ public class AncientAether {
         bus.addListener(AncientAetherData::dataSetup);
         bus.addListener(this::commonSetup);
         bus.addListener(this::packSetup);
+        bus.addListener(this::registerPackets);
 
         DeferredRegister<?>[] registers = {
                 AncientAetherBlocks.BLOCKS,
@@ -118,6 +121,14 @@ public class AncientAether {
         neoBus.addListener(AncientAetherCreativeModeTabs::buildCreativeModeTabs);
         neoBus.addListener(AncientAetherEntityTypes::registerSpawnPlacements);
         neoBus.addListener(AncientAetherEntityTypes::registerEntityAttributes);
+    }
+
+    private void registerPackets(RegisterPayloadHandlersEvent event) {
+        event.registrar(MODID).optional().playToClient(
+                AncientAetherPlayerSyncPacket.TYPE,
+                AncientAetherPlayerSyncPacket.STREAM_CODEC,
+                AncientAetherPlayerSyncPacket::execute
+        );
     }
 
     private void registerDispenserBehaviors() {

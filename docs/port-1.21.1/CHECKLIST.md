@@ -78,11 +78,11 @@ Pattern: `ToolActions?\.` / `ToolAction `.
 - [x] `effect/AncientAetherEffects.java` — `DeferredHolder` implements `Holder<MobEffect>`; confirmed no `.get()` needed. **Done M4.**
 
 ## 9. Networking (Nitrogen payload rewrite + Aether packets)  — **M5**
-Pattern: `PacketRelay\.|BasePacket|BossInfoPacket|INBTSynchable|ToolDebuffPacket|ZephyrSnowballHitPacket|setSynched`.
-- [ ] `attachments/AncientAetherPlayerAttachment.java:3,4,13,31,49` — `implements INBTSynchable`, `BasePacket getSyncPacket(...)`, `setSynched(...)`.
-- [ ] `entity/monster/boss/MutatedAechorPlant.java:370,380` — `PacketRelay.sendToPlayer(new BossInfoPacket.Display/Remove(...))`.
-- [ ] `entity/projectile/WindBlow.java:93` — `PacketRelay.sendToPlayer(new ZephyrSnowballHitPacket(...))`.
-- [ ] `event/hooks/AbilityHooks.java:74` — `PacketRelay.sendToNear(new ToolDebuffPacket(true), ...)`.
+- [x] `attachments/AncientAetherPlayerAttachment.java` — `BasePacket getSyncPacket` → `SyncPacket getSyncPacket` returning new `AncientAetherPlayerSyncPacket`. **Done M5.**
+- [x] `network/packet/AncientAetherPlayerSyncPacket.java` — NEW: extends `SyncEntityPacket<AncientAetherPlayerAttachment>`, registered in `AncientAether.java` as `playToClient`. **Done M5.**
+- [x] `entity/monster/boss/MutatedAechorPlant.java` — `PacketRelay.sendToPlayer(pkt, player)` → `PacketDistributor.sendToPlayer(player, pkt)`. **Done M5.**
+- [x] `entity/projectile/WindBlow.java` — same. **Done M5.**
+- [x] `event/hooks/AbilityHooks.java` — `PacketRelay.sendToNear(pkt, x, y, z, 10, dim)` → `PacketDistributor.sendToPlayersNear((ServerLevel) level, null, x, y, z, 10, pkt)`. **Done M5.**
 
 ## 10. Datapack registries / trims (`BootstapContext`→`BootstrapContext`, trim factories)  — **M7 / M10**
 **Note: 1.20.x spelled it `BootstapContext` (vanilla typo); 1.21 fixes it to `BootstrapContext`** — affects ALL bootstrap methods.

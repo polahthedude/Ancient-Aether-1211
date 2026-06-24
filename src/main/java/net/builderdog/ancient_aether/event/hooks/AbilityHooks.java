@@ -4,7 +4,8 @@ import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.network.packet.clientbound.ToolDebuffPacket;
-import com.aetherteam.nitrogen.network.PacketRelay;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.google.common.collect.ImmutableMap;
 import net.builderdog.ancient_aether.block.AncientAetherBlocks;
 import net.builderdog.ancient_aether.item.EquipmentUtil;
@@ -70,7 +71,7 @@ public class AbilityHooks {
             if (AetherConfig.SERVER.tools_debuff.get()) {
                 if (!player.level().isClientSide()) {
                     debuffTools = true;
-                    PacketRelay.sendToNear(new ToolDebuffPacket(true), player.getX(), player.getY(), player.getZ(), 10, player.level().dimension());
+                    PacketDistributor.sendToPlayersNear((ServerLevel) player.level(), null, player.getX(), player.getY(), player.getZ(), 10, new ToolDebuffPacket(true));
                 }
             }
             if (debuffTools) {
