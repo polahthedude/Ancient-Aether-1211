@@ -44,7 +44,18 @@ Maven for Aether stack: `https://packages.aether-mod.net/The-Aether`.
 - **AeroBlender:** RESOLVED via CurseMaven `curse.maven:aeroblender-879879:5911923`
   (`aeroblender-1.21.1-1.0.0-neoforge.jar`; projectId 879879, fileId 5911923). Replaces the local
   flatDir jar. (1.21.1 build is 1.0.0 vs 1.0.1 on 1.20.4.)
-- **TerraBlender / Curios:** 1.21.1 builds exist publicly; exact coordinates must be pinned.
+- **TerraBlender:** 1.21.1 builds exist publicly (direct addon dep via AeroBlender; Aether itself no longer
+  depends on TerraBlender). Exact coordinate/repo pinned at M2 sync time.
+
+> ### ⚠️ M2 DISCOVERY (2026-06-24): Curios → Accessories
+> Aether 1.21.1 **dropped Curios and Caelus** and moved its accessory system to the **Accessories** mod
+> (`io.wispforest:accessories-neoforge`). Verified: Aether 1.21.1-develop `build.gradle` has no
+> `top.theillusivec4` dep, and `RingItem extends AccessoryItem`. Because Ancient Aether's accessories extend
+> Aether's base classes and call the Curios API directly (~13 sites), the addon **must** migrate
+> Curios → Accessories (expanded M9). **Confirmed compatible dep set** (Aether 1.21.1-develop gradle.properties,
+> mod 1.5.10): Aether `1.21.1-1.5.9-neoforge` (published), Nitrogen `1.21.1-1.1.25-neoforge`,
+> Cumulus `1.21.1-2.0.8-neoforge`, Accessories prod `1.1.0-beta.48+1.21.1` (repo `https://maven.wispforest.io/releases`).
+> **Drop:** Curios, Caelus. Section §4 of the API matrix (Curios) is superseded by an Accessories migration.
 
 ## System inventory (high level)
 - **15 DeferredRegisters** registered in `AncientAether` ctor (blocks, items, BE types, entity types,
