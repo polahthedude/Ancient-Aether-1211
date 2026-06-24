@@ -36,7 +36,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.ToolActions;
+import net.neoforged.neoforge.common.ItemAbilities;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -133,7 +133,7 @@ public class GrapeVineBlock extends Block implements BonemealableBlock {
     public @NotNull InteractionResult use(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         int i = state.getValue(AGE);
         boolean flag = i == 2;
-        if (!flag && player.getItemInHand(hand).is(Items.BONE_MEAL) && player.getItemInHand(hand).canPerformAction(ToolActions.SHEARS_CARVE)) {
+        if (!flag && player.getItemInHand(hand).is(Items.BONE_MEAL) && player.getItemInHand(hand).canPerformAction(ItemAbilities.SHEARS_CARVE)) {
             return InteractionResult.PASS;
         }
         if (i > 1) {
@@ -145,7 +145,7 @@ public class GrapeVineBlock extends Block implements BonemealableBlock {
             level.playSound(null, pos, AncientAetherSoundEvents.BLOCK_GRAPE_VINE_PICK_GRAPES.get(), SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (player.getItemInHand(hand).canPerformAction(ToolActions.SHEARS_CARVE)) {
+        if (player.getItemInHand(hand).canPerformAction(ItemAbilities.SHEARS_CARVE)) {
             if (!state.getValue(CROPPED)) {
                 level.gameEvent(player, GameEvent.SHEAR, pos);
                 player.awardStat(Stats.ITEM_USED.get(Items.SHEARS));

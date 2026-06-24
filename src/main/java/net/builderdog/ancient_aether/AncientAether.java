@@ -29,13 +29,11 @@ import net.builderdog.ancient_aether.world.tree.decorator.AncientAetherTreeDecor
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
@@ -129,24 +127,19 @@ public class AncientAether {
 
     public void packSetup(AddPackFindersEvent event) {
         if (event.getPackType() == PackType.CLIENT_RESOURCES) {
-            var resourcePath = ModList.get().getModFileById(MODID).getFile().findResource("packs/ancient_aether_texture_tweaks");
-            var pack = Pack.readMetaAndCreate("builtin/ancient_aether_texture_tweaks", Component.translatable("pack.ancient_aether.texture_tweaks.title"), true,
-                    new PathPackResources.PathResourcesSupplier(resourcePath, true), PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
-            event.addRepositorySource(consumer -> consumer.accept(pack));
-        }
+            event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MODID, "packs/ancient_aether_texture_tweaks"),
+                    PackType.CLIENT_RESOURCES, Component.translatable("pack.ancient_aether.texture_tweaks.title"),
+                    PackSource.BUILT_IN, true, Pack.Position.TOP);
 
-        if (event.getPackType() == PackType.CLIENT_RESOURCES) {
-            var resourcePath = ModList.get().getModFileById(MODID).getFile().findResource("packs/ancient_aether_programmer_art");
-            var pack = Pack.readMetaAndCreate("builtin/ancient_aether_programmer_art", Component.translatable("pack.ancient_aether.programmer_art.title"), false,
-                    new PathPackResources.PathResourcesSupplier(resourcePath, true), PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
-            event.addRepositorySource(consumer -> consumer.accept(pack));
+            event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MODID, "packs/ancient_aether_programmer_art"),
+                    PackType.CLIENT_RESOURCES, Component.translatable("pack.ancient_aether.programmer_art.title"),
+                    PackSource.BUILT_IN, false, Pack.Position.TOP);
         }
 
         if (event.getPackType() == PackType.SERVER_DATA) {
-            var resourcePath = ModList.get().getModFileById(MODID).getFile().findResource("packs/ancient_aether_worldgen_overrides");
-            var pack = Pack.readMetaAndCreate("builtin/ancient_aether_worldgen_overrides", Component.translatable("pack.ancient_aether.worldgen_overrides.title"), true,
-                    new PathPackResources.PathResourcesSupplier(resourcePath, true), PackType.SERVER_DATA, Pack.Position.TOP, PackSource.SERVER);
-            event.addRepositorySource(consumer -> consumer.accept(pack));
+            event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MODID, "packs/ancient_aether_worldgen_overrides"),
+                    PackType.SERVER_DATA, Component.translatable("pack.ancient_aether.worldgen_overrides.title"),
+                    PackSource.SERVER, true, Pack.Position.TOP);
         }
     }
 }
