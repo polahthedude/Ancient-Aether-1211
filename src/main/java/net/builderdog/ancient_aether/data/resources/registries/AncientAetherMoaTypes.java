@@ -5,7 +5,7 @@ import com.aetherteam.aether.api.registers.MoaType;
 import com.aetherteam.aether.data.resources.registries.AetherMoaTypes;
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.item.AncientAetherItems;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,7 @@ public class AncientAetherMoaTypes {
         return ResourceKey.create(AetherMoaTypes.MOA_TYPE_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, name));
     }
 
-    public static void bootstrap(BootstapContext<MoaType> context) {
+    public static void bootstrap(BootstrapContext<MoaType> context) {
         context.register(TURQUOISE, new MoaType(new ItemStack(AncientAetherItems.TURQUOISE_MOA_EGG.get()), 7, 0.155F, 40, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/entity/mob/moa/turquoise_moa.png"), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/entity/mobs/moa/moa_saddle.png")));
         context.register(TEAL, new MoaType(new ItemStack(AncientAetherItems.TEAL_MOA_EGG.get()), 6, 0.175F, 20, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/entity/mob/moa/teal_moa.png"), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/entity/mobs/moa/moa_saddle.png")));
         context.register(SKY_BLUE, new MoaType(new ItemStack(AncientAetherItems.SKY_BLUE_MOA_EGG.get()), 5, 0.175F, 40, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/entity/mob/moa/sky_blue_moa.png"), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/entity/mobs/moa/moa_saddle.png")));

@@ -86,12 +86,20 @@ Pattern: `ToolActions?\.` / `ToolAction `.
 
 ## 10. Datapack registries / trims (`BootstapContext`→`BootstrapContext`, trim factories)  — **M7 / M10**
 **Note: 1.20.x spelled it `BootstapContext` (vanilla typo); 1.21 fixes it to `BootstrapContext`** — affects ALL bootstrap methods.
-- [ ] `data/generators/AncientAetherRegistrySets.java:20-29` — `RegistrySetBuilder` add(...) chain (verify keys).
-- [ ] `AncientAetherTrimMaterials.java:27,32,36,37` — `BootstapContext<TrimMaterial>`, `TrimMaterial.create(name, ingredient, index, Component, Map<ArmorMaterials,String>)` — **`ArmorMaterials` enum removed**, factory changed.
-- [ ] `AncientAetherTrimPatterns.java:16,31,43,44` — `extends TrimPatterns`, `BootstapContext<TrimPattern>`, `new TrimPattern(location, Holder<Item>, Component, boolean)` (ctor changed).
-- [ ] All other `bootstrap(BootstapContext<…>)`: Carvers, Biomes, BiomeModifiers, Noises, ProcessorLists, MoaTypes, Structures, features/*, placement/* (sweep `BootstapContext`).
-- [ ] `item/AncientAetherItems.java:98-106` — `SmithingTemplateItem.createArmorTrimTemplate(...)` ×9 (verify).
-- [ ] `data/providers/AncientAetherItemModelProvider.java:38` — `NitrogenItemModelProvider.VANILLA_TRIM_MATERIALS` (verify Nitrogen 1.21).
+- [x] All 17 files with `BootstapContext` — mechanical rename to `BootstrapContext` (import + usage).
+  Carvers, BiomeModifiers, MoaTypes, Noises, ProcessorLists, Structures, TrimMaterials, TrimPatterns,
+  FeatureUtils, MiscFeatures, OreFeatures, TreeFeatures, VegetationFeatures, MiscPlacements,
+  OrePlacements, PlacementUtils, VegetationPlacements. **Done M7.**
+- [x] `AncientAetherRegistrySets.java` — `RegistrySetBuilder` chain verified; no `BootstapContext` import needed. **Done M7.**
+- [x] `AncientAetherTrimMaterials.java` — `ArmorMaterials` (old enum) removed; `Map<ArmorMaterials,String>`
+  → `Map<Holder<ArmorMaterial>,String>`; imports updated to `Holder` + `ArmorMaterial`. `TrimMaterial.create`
+  signature unchanged (Component before Map in factory), factory call correct. **Done M7.**
+- [x] `AncientAetherTrimPatterns.java` — `extends TrimPatterns` still valid (class not removed in 1.21.1);
+  `new TrimPattern(RL, Holder<Item>, Component, boolean)` constructor unchanged. `BootstapContext` renamed. **Done M7.**
+- [x] `item/AncientAetherItems.java:98-106` — `SmithingTemplateItem.createArmorTrimTemplate(ResourceKey<TrimPattern>)`
+  still exists in 1.21.1; no change needed. **Done M7.**
+- [x] `data/providers/AncientAetherItemModelProvider.java:38` — `NitrogenItemModelProvider.VANILLA_TRIM_MATERIALS`
+  confirmed present in Nitrogen 1.21.1-1.1.25. No change needed. **Done M7.**
 
 ## 11. Runtime packs  — **M3**
 - [x] `AncientAether.java` — already uses `event.addPackFinders(...)` (the 1.21.1 API); no `readMetaAndCreate` present. **Done M3.**

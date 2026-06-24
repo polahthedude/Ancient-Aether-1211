@@ -9,7 +9,7 @@ import net.builderdog.ancient_aether.data.resources.builders.AncientAetherFeatur
 import net.builderdog.ancient_aether.world.feature.AncientAetherFeatures;
 import net.builderdog.ancient_aether.world.feature.configuration.CloudbedConfiguration;
 import net.builderdog.ancient_aether.world.feature.configuration.CrystalIslandConfiguration;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -28,7 +28,7 @@ public class AncientAetherMiscFeatures extends AncientAetherFeatureBuilders {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRYSTAL_ISLAND_PALE = AncientAetherFeatureUtils.registerKey("crystal_island_pale");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRONZE_DUNGEON_ENTRANCE = AncientAetherFeatureUtils.registerKey("bronze_dungeon_entrance");
 
-    public static void bootstrap(BootstapContext<ConfiguredFeature<?, ?>> context) {
+    public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         AncientAetherFeatureUtils.register(context, COAST_QUICKSOIL, AncientAetherFeatures.COAST.get(), createCoast(AetherFeatureStates.QUICKSOIL, 96, 128));
         AncientAetherFeatureUtils.register(context, COAST_GRAVITY_GRAVEL, AncientAetherFeatures.COAST.get(), createCoast(AncientAetherFeatureStates.GRAVITY_GRAVEL, 112, 144));
         AncientAetherFeatureUtils.register(context, COAST_WYND_ICE, AncientAetherFeatures.COAST.get(), createCoast(AncientAetherFeatureStates.WYND_ICE, 96, 128));
