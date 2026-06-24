@@ -64,13 +64,15 @@ Pattern: `NeoForgeMod\.(BLOCK_REACH|ENTITY_REACH)`. → `Attributes.BLOCK_INTERA
 
 ## 6. ToolAction(s) → ItemAbility/ItemAbilities  — **M3**
 Pattern: `ToolActions?\.` / `ToolAction `.
-- [ ] `event/hooks/AbilityHooks.java:52,54` — `ToolAction action`, `ToolActions.AXE_STRIP`.
-- [ ] `event/listeners/ability/ToolAbilityListener.java:24` — `event.getToolAction()`.
-- [ ] `block/blocktype/GrapeVineBlock.java:136,148` — `ToolActions.SHEARS_CARVE`, `canPerformAction`.
-- [ ] `item/equipment/tools/valkyrum/ValkyrumLanceItem.java:30-31` — `canPerformAction(ItemStack, ToolAction)`, `ToolActions.DEFAULT_SWORD_ACTIONS`, `SWORD_SWEEP`.
+- [x] `AbilityHooks.java` — already uses `ItemAbility action`, `ItemAbilities.AXE_STRIP`. **Was done in M3.**
+- [x] `ToolAbilityListener.java` — already uses `ItemAbility itemAbility = event.getItemAbility()`. **Was done in M3.**
+- [x] `GrapeVineBlock.java:136,148` — already uses `ItemAbilities.SHEARS_CARVE`. **Was done in M3.**
+- [x] `ValkyrumLanceItem.java:32-34` — already uses `ItemAbilities.DEFAULT_SWORD_ACTIONS`, `ItemAbilities.SWORD_SWEEP`. **Was done in M3.**
+  All `ToolActions.*` import/usage confirmed gone (grep verified M8). **Done M8.**
 
 ## 7. Spawn eggs — DeferredSpawnEggItem removed  — **M3**
-- [ ] `item/AncientAetherItems.java:130-134` — 5× `new DeferredSpawnEggItem(...)` → vanilla `SpawnEggItem` (NeoForge deferred-capable).
+- [x] `item/AncientAetherItems.java:130-134` — `DeferredSpawnEggItem` still present in NeoForge 21.1.233
+  (verified via javap); no change needed. Existing 5× usages are correct for 1.21.1. **Done M8.**
 
 ## 8. Food / effects (Holder<MobEffect>, builder rename)  — **M4**
 - [x] `item/AncientAetherItems.java` — `saturationMod` → `saturationModifier`; `NATURES_BOOST.get()` → `NATURES_BOOST`. **Done M4.**
