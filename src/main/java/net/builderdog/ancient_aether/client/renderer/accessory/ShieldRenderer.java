@@ -15,7 +15,6 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
@@ -23,10 +22,10 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.client.ICurioRenderer;
+import io.wispforest.accessories.api.slot.SlotReference;
+import io.wispforest.accessories.api.client.AccessoryRenderer;
 
-public class ShieldRenderer implements ICurioRenderer {
+public class ShieldRenderer implements AccessoryRenderer {
     private final HumanoidModel<LivingEntity> shieldModel;
     private final PlayerModel<LivingEntity> shieldModelSlim;
     public final HumanoidModel<LivingEntity> shieldModelArm;
@@ -42,13 +41,13 @@ public class ShieldRenderer implements ICurioRenderer {
     }
 
     @Override
-    public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slotContext, PoseStack poseStack, RenderLayerParent<T, M> renderLayerParent, MultiBufferSource buffer, int packedLight, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        LivingEntity livingEntity = slotContext.entity();
+    public <M extends LivingEntity> void render(ItemStack stack, SlotReference reference, PoseStack poseStack, EntityModel<M> entityModel, MultiBufferSource buffer, int packedLight, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        LivingEntity livingEntity = reference.entity();
         ShieldAccessoryItem shield = (ShieldAccessoryItem) stack.getItem();
         ResourceLocation texture;
         HumanoidModel<LivingEntity> model;
 
-        if (livingEntity instanceof Player && renderLayerParent.getModel() instanceof PlayerModel<?> playerModel) {
+        if (livingEntity instanceof Player && entityModel instanceof PlayerModel<?> playerModel) {
             PlayerModelAccessor playerModelAccessor = (PlayerModelAccessor) playerModel;
             model = playerModelAccessor.aether$getSlim() ? shieldModelSlim : shieldModel;
             texture = playerModelAccessor.aether$getSlim() ? shield.getShieldSlimTexture() : shield.getShieldTexture();
@@ -57,8 +56,7 @@ public class ShieldRenderer implements ICurioRenderer {
             texture = shield.getShieldTexture();
         }
 
-        ICurioRenderer.followHeadRotations(slotContext.entity(), model.head);
-        ICurioRenderer.followBodyRotations(slotContext.entity(), model);
+        AccessoryRenderer.followBodyRotations(livingEntity, model);
         VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffer, RenderType.entityTranslucent(texture), false);
         model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY);
     }

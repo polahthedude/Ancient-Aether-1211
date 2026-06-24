@@ -54,9 +54,10 @@ Pattern: `new AttributeModifier\(` / `Operation\.(ADDITION|MULTIPLY_BASE|MULTIPL
 Pattern: `SlotContext` / `getAttributeModifiers(SlotContext` / `ICurioRenderer` / `CuriosRendererRegistry` / `CuriosApi`.
 - [x] All 11 accessory `getAttributeModifiers(SlotContext, UUID, ItemStack)` overrides (rings ×5, pendants ×5, StrengthStone) — migrated to Accessories `getDynamicModifiers` early in M4 (forced: Curios not in classpath). **Done M4.**
 - [x] `accessories/shields/ShieldOfRemediationItem.java:17` — `curioTick` → Accessories `tick(ItemStack, SlotReference)`. **Done M4.**
-- [ ] `client/renderer/accessory/ShieldRenderer.java:29,45,60-61` — `implements ICurioRenderer`, `render(...)`, `followHeadRotations/followBodyRotations`. **Remains M9.**
-- [ ] `client/renderer/AncientAetherRenderers.java:83-92` — `CuriosRendererRegistry.register(...)` ×8. **Remains M9.**
-- [ ] `client/event/hooks/HandRenderHooks.java:35,37,…` — `CuriosApi.getCuriosInventory(...)`, `CuriosRendererRegistry.getRenderer(...)`, `ICurioRenderer`. **Remains M9.**
+- [x] `client/renderer/accessory/ShieldRenderer.java` — `implements AccessoryRenderer`; render sig → `<M extends LivingEntity>(ItemStack, SlotReference, PoseStack, EntityModel<M>, ...)`;
+  `followHeadRotations` removed (no Accessories equivalent); `followBodyRotations` → `AccessoryRenderer.followBodyRotations`. **Done M9.**
+- [x] `client/renderer/AncientAetherRenderers.java` — `CuriosRendererRegistry.register` → `AccessoriesRendererRegistry.registerRenderer` ×8; method renamed `registerAccessoryRenderers`. **Done M9.**
+- [x] `client/event/hooks/HandRenderHooks.java` — `findFirstCurio` → `findFirstAccessory`; `getCuriosInventory`/`getStacksHandler`/`getRenders` → `AccessoriesCapability.getOptionally`/`getContainers`/`shouldRender`; `ICurioRenderer` → `AccessoryRenderer`; `CuriosRendererRegistry.getRenderer` → `AccessoriesRendererRegistry.getRenderer`. **Done M9.**
 
 ## 5. NeoForge reach attributes → vanilla  — **M3**
 Pattern: `NeoForgeMod\.(BLOCK_REACH|ENTITY_REACH)`. → `Attributes.BLOCK_INTERACTION_RANGE` / `ENTITY_INTERACTION_RANGE`.
@@ -108,12 +109,12 @@ Pattern: `ToolActions?\.` / `ToolAction `.
 
 ## 12. Cumulus menus (target 2.0.x rewrite)  — **M9**
 Pattern: `Cumulus|CumulusConfig|CumulusClient|Menu`.
-- [ ] `client/gui/AncientAetherMenus.java:3-5,17,31,38,40` — `Cumulus.MENU_REGISTRY_KEY`, `Menu`, `Menu.Background`, `Menu.Properties`, `new Menu(...)`.
-- [ ] `client/AncientAetherClient.java:4,35-46` — `CumulusConfig.CLIENT.enable_menu_list_button/active_menu`.
-- [ ] `event/listeners/MenuListener.java:3,16` — `CumulusClient.MENU_HELPER`.
-- [ ] `event/hooks/MenuHooks.java:8` — `menuHelper.prepareMenu(...)`.
-- [ ] `client/gui/screen/AncientAetherTitleScreen.java:110` — `ClientHooks.renderMainMenu(...)` (Cumulus client hook).
-- [ ] `mixin` reference to Cumulus `SplashRendererAccessor` (verify in 2.0.x).
+- [x] `client/gui/AncientAetherMenus.java` — complete rewrite: `DeferredRegister<Menu>`/`Cumulus.MENU_REGISTRY_KEY` removed; now `@CumulusEntrypoint implements MenuInitializer`; `Menu.Background`/`BooleanSupplier` condition removed; `new Menu(icon, name, screen, Properties().music().panorama(CubeMap))`. **Done M9.**
+- [x] `client/AncientAetherClient.java` — removed `AncientAetherMenus.MENUS.register(bus)`; `registerCuriosRenderers` → `registerAccessoryRenderers`. `CumulusConfig.CLIENT` usage unchanged (still valid in 2.0.8). **Done M9.**
+- [x] `event/listeners/MenuListener.java` — `ScreenEvent.Opening` / `CumulusClient.MENU_HELPER` removed; `listen()` now no-op (Cumulus 2.0.x registers menus automatically via scan). **Done M9.**
+- [x] `event/hooks/MenuHooks.java` — `menuHelper.prepareMenu()` removed (method gone in Cumulus 2.0.x); class emptied. **Done M9.**
+- [x] `client/gui/screen/AncientAetherTitleScreen.java:110` — `ClientHooks.renderMainMenu` unchanged (NeoForge 21.1.233 keeps this). **No change needed M9.**
+- [x] `SplashRendererAccessor.cumulus$getSplash()` — verified present in Cumulus 2.0.8 jar. **No change needed M9.**
 
 ## 13. Rendering (renderToBuffer/RenderType/parent ctors)  — **M6**
 - [x] All 5 custom `EntityModel` subclasses (`AeronauticLeaperModel`, `FluffaloModel`, `MutatedAechorPlantModel`,

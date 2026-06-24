@@ -6,6 +6,10 @@ import com.aetherteam.aether.item.accessories.AccessoryItem;
 import com.aetherteam.aether.mixin.mixins.client.accessor.ItemInHandRendererAccessor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.wispforest.accessories.api.AccessoriesCapability;
+import io.wispforest.accessories.api.AccessoriesContainer;
+import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
+import io.wispforest.accessories.api.client.AccessoryRenderer;
 import net.builderdog.ancient_aether.client.renderer.accessory.ShieldRenderer;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
@@ -16,9 +20,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
-import top.theillusivec4.curios.api.client.ICurioRenderer;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -28,18 +29,18 @@ public class HandRenderHooks {
     public static void renderShieldHandOverlay(ItemInHandRenderer itemInHandRenderer, @Nullable AbstractClientPlayer player, InteractionHand hand, float pitch, float swingProgress, float equippedProgress, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (player != null) {
             if (!player.getData(AetherDataAttachments.AETHER_PLAYER).isWearingInvisibilityCloak()) {
-                EquipmentUtil.findFirstCurio(player, (item) -> item.getItem() instanceof AccessoryItem).ifPresent((slotResult) -> {
-                    String identifier = slotResult.slotContext().identifier();
-                    int id = slotResult.slotContext().index();
+                EquipmentUtil.findFirstAccessory(player, (item) -> item.getItem() instanceof AccessoryItem).ifPresent((slotResult) -> {
+                    String slotName = slotResult.reference().slotName();
+                    int id = slotResult.reference().slot();
                     ItemStack itemStack = slotResult.stack();
-                    CuriosApi.getCuriosInventory(player).flatMap(handler -> handler.getStacksHandler(identifier)).ifPresent(stacksHandler -> {
-                        if (stacksHandler.getRenders().get(id)) {
-                            CuriosRendererRegistry.getRenderer(itemStack.getItem()).ifPresent((renderer) -> {
-                                if (renderer instanceof ShieldRenderer shieldRenderer) {
-                                    ItemStack heldItem = hand == InteractionHand.MAIN_HAND ? ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getMainHandItem() : ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getOffHandItem();
-                                    renderArmWithItem(itemInHandRenderer, shieldRenderer, itemStack, player, heldItem, hand, pitch, swingProgress, equippedProgress, poseStack, buffer, packedLight, HandRenderType.SHIELD);
-                                }
-                            });
+                    AccessoriesCapability.getOptionally(player).ifPresent(cap -> {
+                        AccessoriesContainer container = cap.getContainers().get(slotName);
+                        if (container != null && container.shouldRender(id)) {
+                            AccessoryRenderer renderer = AccessoriesRendererRegistry.getRenderer(itemStack.getItem());
+                            if (renderer instanceof ShieldRenderer shieldRenderer) {
+                                ItemStack heldItem = hand == InteractionHand.MAIN_HAND ? ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getMainHandItem() : ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getOffHandItem();
+                                renderArmWithItem(itemInHandRenderer, shieldRenderer, itemStack, player, heldItem, hand, pitch, swingProgress, equippedProgress, poseStack, buffer, packedLight, HandRenderType.SHIELD);
+                            }
                         }
                     });
                 });
@@ -47,7 +48,7 @@ public class HandRenderHooks {
         }
     }
 
-    public static void renderArmWithItem(ItemInHandRenderer itemInHandRenderer, ICurioRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, InteractionHand hand, float pitch, float swingProgress, float equippedProgress, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, HandRenderType handRenderType) {
+    public static void renderArmWithItem(ItemInHandRenderer itemInHandRenderer, AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, InteractionHand hand, float pitch, float swingProgress, float equippedProgress, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, HandRenderType handRenderType) {
         if (!player.isScoping()) {
             boolean isMainHand = hand == InteractionHand.MAIN_HAND;
             HumanoidArm humanoidarm = isMainHand ? player.getMainArm() : player.getMainArm().getOpposite();
@@ -67,7 +68,7 @@ public class HandRenderHooks {
         }
     }
 
-    public static void renderPlayerArm(ICurioRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, HumanoidArm arm, HandRenderType handRenderType) {
+    public static void renderPlayerArm(AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, HumanoidArm arm, HandRenderType handRenderType) {
         boolean isSlim = player.getSkin().model() == PlayerSkin.Model.SLIM;
         boolean flag = arm != HumanoidArm.LEFT;
         float f = flag ? 1.0F : -1.0F;
@@ -95,7 +96,7 @@ public class HandRenderHooks {
         }
     }
 
-    public static void renderTwoHandedMap(ItemInHandRenderer itemInHandRenderer, ICurioRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, float pitch, HandRenderType handRenderType) {
+    public static void renderTwoHandedMap(ItemInHandRenderer itemInHandRenderer, AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, float pitch, HandRenderType handRenderType) {
         float f = Mth.sqrt(swingProgress);
         float f1 = -0.2F * Mth.sin(swingProgress * Mth.PI);
         float f2 = -0.4F * Mth.sin(f * Mth.PI);
@@ -116,7 +117,7 @@ public class HandRenderHooks {
         ((ItemInHandRendererAccessor) itemInHandRenderer).callRenderMap(poseStack, buffer, combinedLight, heldItem);
     }
 
-    public static void renderOneHandedMap(ItemInHandRenderer itemInHandRenderer, ICurioRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, HumanoidArm arm, HandRenderType handRenderType) {
+    public static void renderOneHandedMap(ItemInHandRenderer itemInHandRenderer, AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, HumanoidArm arm, HandRenderType handRenderType) {
         float f = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
         poseStack.translate(f * 0.125F, -0.125F, 0.0F);
 
@@ -139,7 +140,7 @@ public class HandRenderHooks {
         poseStack.popPose();
     }
 
-    public static void renderMapHand(ICurioRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, HumanoidArm arm, HandRenderType handRenderType) {
+    public static void renderMapHand(AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, HumanoidArm arm, HandRenderType handRenderType) {
         poseStack.pushPose();
         float f = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
         poseStack.mulPose(Axis.YP.rotationDegrees(92.0F));

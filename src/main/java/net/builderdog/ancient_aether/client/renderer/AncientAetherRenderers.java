@@ -28,7 +28,7 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
+import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
 
 public class AncientAetherRenderers {
 
@@ -79,16 +79,16 @@ public class AncientAetherRenderers {
         }
     }
 
-    public static void registerCuriosRenderers() {
-        CuriosRendererRegistry.register(AncientAetherItems.VALKYRUM_GLOVES.get(), GlovesRenderer::new);
+    public static void registerAccessoryRenderers() {
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.VALKYRUM_GLOVES.get(), GlovesRenderer::new);
 
-        CuriosRendererRegistry.register(AncientAetherItems.VALKYRUM_PENDANT.get(), PendantRenderer::new);
-        CuriosRendererRegistry.register(AncientAetherItems.HERMES_PENDANT.get(), PendantRenderer::new);
-        CuriosRendererRegistry.register(AncientAetherItems.WARRIOR_PENDANT.get(), PendantRenderer::new);
-        CuriosRendererRegistry.register(AncientAetherItems.GROWTH_PENDANT.get(), PendantRenderer::new);
-        CuriosRendererRegistry.register(AncientAetherItems.ANCIENT_PENDANT.get(), PendantRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.VALKYRUM_PENDANT.get(), PendantRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.HERMES_PENDANT.get(), PendantRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.WARRIOR_PENDANT.get(), PendantRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.GROWTH_PENDANT.get(), PendantRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.ANCIENT_PENDANT.get(), PendantRenderer::new);
 
-        CuriosRendererRegistry.register(AncientAetherItems.SHIELD_OF_INEBRIATION.get(), ShieldRenderer::new);
-        CuriosRendererRegistry.register(AncientAetherItems.SHIELD_OF_REMEDIATION.get(), ShieldRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.SHIELD_OF_INEBRIATION.get(), ShieldRenderer::new);
+        AccessoriesRendererRegistry.registerRenderer(AncientAetherItems.SHIELD_OF_REMEDIATION.get(), ShieldRenderer::new);
     }
 }
