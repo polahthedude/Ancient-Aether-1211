@@ -128,19 +128,32 @@ Pattern: `Cumulus|CumulusConfig|CumulusClient|Menu`.
   `AbstractCrystalRenderer(Context, CrystalModel)`, `ValkyrieWingsModel(ModelPart)` — all unchanged in Aether 1.21.1.
   `DartLayer`, `GlovesRenderer`, `PendantRenderer` — constructors unchanged. **Done M6.**
 
-## 14. Mixins  — **M11**
-- [ ] `mixin/common/AetherGrassBlockMixin.java` — `<init>`, `createBlockStateDefinition`, `randomTick`;
-  uses parent `SpreadingSnowyDirtBlockAccessor`; keep commented `aa$getPlacedState` TODO **as-is**.
-- [ ] `mixin/common/SnowyDirtMixin.java` — `getStateForPlacement`.
-- [ ] `mixin/common/BlockMixin.java` — `@Shadow defaultBlockState()`, `registerDefaultState(...)`.
-- [ ] `mixin/common/SliderMixin.java` — parent `Slider#convertBlock` (remap=false).
-- [ ] `mixin/common/accessor/PerlinNoiseAccessor.java` — `@Invoker callMaxValue` on `PerlinNoise#maxValue`.
-- [ ] `ancient_aether.mixins.json` — `compatibilityLevel JAVA_17`→`JAVA_21`.
+## 14. Mixins  — **M10**
+- [x] `mixin/common/AetherGrassBlockMixin.java` — targets `AetherGrassBlock`; `<init>`, `createBlockStateDefinition`,
+  `randomTick` all verified present in Aether 1.21.1-1.5.9. `SpreadingSnowyDirtBlockAccessor.callCanBeGrass/callCanPropagate`
+  confirmed in Aether 1.21.1 (same signature: `BlockState, LevelReader, BlockPos`). No changes needed. **Done M10.**
+- [x] `mixin/common/SnowyDirtMixin.java` — `getStateForPlacement(BlockPlaceContext)` verified present in vanilla
+  `SnowyDirtBlock` 1.21.1. No changes needed. **Done M10.**
+- [x] `mixin/common/BlockMixin.java` — `@Shadow defaultBlockState()` and `registerDefaultState(BlockState)` both
+  verified present in vanilla `Block` 1.21.1 (public final / protected final). No changes needed. **Done M10.**
+- [x] `mixin/common/SliderMixin.java` — `Slider#convertBlock(BlockState)` verified present in Aether 1.21.1-1.5.9
+  as `public BlockState convertBlock(BlockState)`. `remap=false` correct (targets Aether class, not vanilla). No changes needed. **Done M10.**
+- [x] `mixin/common/accessor/PerlinNoiseAccessor.java` — `@Invoker callMaxValue` targets `PerlinNoise#maxValue()`
+  verified as `protected double maxValue()` in 1.21.1. No changes needed. **Done M10.**
+- [x] `ancient_aether.mixins.json` — already `compatibilityLevel JAVA_21` (set in M1). No change needed. **Done M10.**
 
 ## 15. Access transformer (SRG→Mojang official names)  — **M10**
-- [ ] `META-INF/accesstransformer.cfg` — rewrite SRG member names (`f_194676_`, `m_194697_`, `m_194683_`,
-  `f_254732_`, `m_254900_`, `m_41435_`) to 1.21 Mojang official names; re-verify `WorldgenRegistryDumpReport`,
-  `RegistrySetBuilder`, `TreeDecorator$Context`, `SurfaceRules$SequenceRuleSource`, `Slime$*Goal`, `Item.getPlayerPOVHitResult` still exist.
+- [x] `META-INF/accesstransformer.cfg` — fully rewritten for 1.21.1:
+  - Removed `WorldgenRegistryDumpReport` (3 entries: `f_194676_`, `m_194697_`, `m_194683_`) — class renamed to
+    `RegistryDumpReport` with completely different API; no addon code references it.
+  - Removed `SurfaceRules$SequenceRuleSource` (was duplicated) — no addon code uses it directly.
+  - Removed `RegistrySetBuilder$BuildState`, `RegistryContents`, `RegistryStub` — no addon code uses them.
+  - Removed `RegistrySetBuilder f_254732_`/`m_254900_` (`entries` field / `createState` method) — private to
+    `RegistrySetBuilder`; no addon code accesses them; NeoForge `DatapackBuiltinEntriesProvider` uses public API only.
+  - `Item m_41435_` → `Item getPlayerPOVHitResult(...)` (Mojang name; method is already public in 1.21.1, entry is harmless).
+  - `TreeDecorator$Context` (public-f) kept — used by `GrapeVineDecorator`; already public in 1.21.1, entry is harmless.
+  - 4 Slime inner goal classes kept — still package-private in 1.21.1, needed by `AeronauticLeaper` + `Slammroot`.
+  **Done M10.**
 
 ## 16. Build / metadata  — **M1 / M2**
 - [ ] `gradle.properties` — minecraft_version 1.21.1, neo 21.1.233, ranges, Parchment 1.21.1, dep versions.
