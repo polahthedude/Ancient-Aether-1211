@@ -32,7 +32,7 @@ public class SporeBombRenderer extends EntityRenderer<SporeBomb> {
         poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, sporeBomb.xRotO, sporeBomb.getXRot()) + 180.0F));
         poseStack.translate(0.0, -1.5, 0.0);
         VertexConsumer iVertexBuilder = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(sporeBomb)));
-        this.sporeBomb.render(poseStack, iVertexBuilder, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        this.sporeBomb.render(poseStack, iVertexBuilder, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
         super.render(sporeBomb, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }

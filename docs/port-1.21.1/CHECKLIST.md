@@ -106,9 +106,16 @@ Pattern: `Cumulus|CumulusConfig|CumulusClient|Menu`.
 - [ ] `mixin` reference to Cumulus `SplashRendererAccessor` (verify in 2.0.x).
 
 ## 13. Rendering (renderToBuffer/RenderType/parent ctors)  — **M6**
-- [ ] `client/renderer/**` (11 entity + 3 BE renderers, models, layers) — verify `renderToBuffer` signature
-  (1.21 dropped explicit overlay/packed-color args in places), parent renderer/model ctors (`CrystalModel`,
-  `ValkyrieWingsModel`, `DartLayer`, `GlovesRenderer`, `PendantRenderer`), `ShieldRenderer` (§4).
+- [x] All 5 custom `EntityModel` subclasses (`AeronauticLeaperModel`, `FluffaloModel`, `MutatedAechorPlantModel`,
+  `SlammrootModel`, `SporeBombModel`) — `renderToBuffer(…,float r,g,b,a)` → `renderToBuffer(…,int color)`;
+  all inner `ModelPart.render` calls updated to 5-param `(poseStack, vc, light, overlay, color)`. **Done M6.**
+- [x] `FestiveSwetOuterLayer`, `ValkyrumWingsLayer`, `AncientAetherBoatRenderer`, `SporeBombRenderer` —
+  caller-side `renderToBuffer(…,1f,1f,1f,1f)` → 4-param convenience `renderToBuffer(…)`. **Done M6.**
+- [x] `ShieldRenderer` — `renderToBuffer` → 4-param; `ModelPart.render` → 4-param; `ItemRenderer.getArmorFoilBuffer`
+  4-arg → 3-arg (removed one boolean). Curios-specific parts (ICurioRenderer, SlotContext) deferred to §4/M9. **Done M6.**
+- [x] Parent ctors verified: `HierarchicalModel` still has no-arg ctor (FestiveSwetModel fine); `CrystalModel(ModelPart)`,
+  `AbstractCrystalRenderer(Context, CrystalModel)`, `ValkyrieWingsModel(ModelPart)` — all unchanged in Aether 1.21.1.
+  `DartLayer`, `GlovesRenderer`, `PendantRenderer` — constructors unchanged. **Done M6.**
 
 ## 14. Mixins  — **M11**
 - [ ] `mixin/common/AetherGrassBlockMixin.java` — `<init>`, `createBlockStateDefinition`, `randomTick`;

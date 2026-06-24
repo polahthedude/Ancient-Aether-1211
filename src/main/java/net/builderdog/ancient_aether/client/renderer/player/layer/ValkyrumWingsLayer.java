@@ -34,7 +34,7 @@ public class ValkyrumWingsLayer<T extends Player, M extends PlayerModel<T>> exte
             var data = entity.getData(AetherDataAttachments.AETHER_PLAYER);
             setupWingRotation(entity, Mth.lerp(partialTicks, data.getWingRotationO(), data.getWingRotation()));
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(WINGS_TEXTURE));
-            wings.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            wings.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY);
         }
     }
 
