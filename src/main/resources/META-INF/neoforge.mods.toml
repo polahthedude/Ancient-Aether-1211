@@ -14,7 +14,7 @@ description = "An exploration Aether Add-On that aims to overhaul the original i
 [[dependencies.ancient_aether]]
 modId = "neoforge"
 type = "required"
-versionRange = "[20.4.167,)"
+versionRange = "[21.1.0,)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -35,7 +35,7 @@ side = "BOTH"
 [[dependencies.ancient_aether]]
 modId = "aeroblender"
 type = "required"
-versionRange = "[1.0.1,)"
+versionRange = "[1.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
