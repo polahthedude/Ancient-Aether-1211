@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.Sheets;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import teamrazor.aeroblender.AeroBlenderConfig;
 
 public class AncientAetherClient {
 
@@ -28,17 +27,14 @@ public class AncientAetherClient {
             Sheets.addWoodType(AncientAetherBlockSets.SAKURA);
 
             if (AncientAetherConfig.CLIENT.config_overrides.get()) {
-                AetherConfig.CLIENT.enable_aether_menu_button.set(false);
-                AetherConfig.CLIENT.enable_aether_menu_button.save();
+                AetherConfig.CLIENT.disable_accessory_button.set(false);
+                AetherConfig.CLIENT.disable_accessory_button.save();
                 CumulusConfig.CLIENT.enable_menu_list_button.set(true);
                 CumulusConfig.CLIENT.enable_menu_list_button.save();
                 AetherConfig.COMMON.add_ruined_portal_automatically.set(true);
                 AetherConfig.COMMON.add_ruined_portal_automatically.save();
                 AetherConfig.COMMON.add_temporary_freezing_automatically.set(true);
                 AetherConfig.COMMON.add_temporary_freezing_automatically.save();
-                AeroBlenderConfig.COMMON.vanillaAetherRegionWeight.set(0);
-                AeroBlenderConfig.COMMON.vanillaAetherRegionWeight.save();
-
                 if (AncientAetherConfig.CLIENT.title_screen_override.get()) {
                     CumulusConfig.CLIENT.active_menu.set("ancient_aether:ancient_aether");
                     CumulusConfig.CLIENT.active_menu.save();
