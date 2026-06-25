@@ -13,8 +13,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -79,9 +80,10 @@ public class Fluffalo extends WyndcapsAnimal implements Shearable {
                 .add(Attributes.ATTACK_KNOCKBACK, 2f);
     }
 
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        entityData.define(SHEARED, false);
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SHEARED, false);
     }
 
     public @NotNull InteractionResult mobInteract(Player playerEntity, @Nonnull InteractionHand hand) {
@@ -96,7 +98,8 @@ public class Fluffalo extends WyndcapsAnimal implements Shearable {
         }
     }
 
-    public @NotNull ResourceLocation getDefaultLootTable() {
+    @Override
+    public @NotNull ResourceKey<LootTable> getDefaultLootTable() {
         return isSheared() ? AncientAetherLoot.ENTITIES_FLUFFALO_SHEARED : getType().getDefaultLootTable();
     }
 
@@ -117,11 +120,6 @@ public class Fluffalo extends WyndcapsAnimal implements Shearable {
         if (isBaby()) {
             ageUp(60);
         }
-    }
-
-    @Override
-    protected float getStandingEyeHeight(@NotNull Pose pose, EntityDimensions size) {
-        return 0.95F * size.height;
     }
 
     public float getHeadEatPositionScale(float pos) {
@@ -165,7 +163,7 @@ public class Fluffalo extends WyndcapsAnimal implements Shearable {
     }
 
     @Override
-    public boolean isShearable(@Nonnull ItemStack item, @NotNull Level world, @NotNull BlockPos pos) {
+    public boolean isShearable(@Nullable Player player, @Nonnull ItemStack item, @NotNull Level world, @NotNull BlockPos pos) {
         return readyForShearing();
     }
 
@@ -185,7 +183,7 @@ public class Fluffalo extends WyndcapsAnimal implements Shearable {
 
     @Nonnull
     @Override
-    public List<ItemStack> onSheared(@Nullable Player player, @Nonnull ItemStack item, Level world, @NotNull BlockPos pos, int fortune) {
+    public List<ItemStack> onSheared(@Nullable Player player, @Nonnull ItemStack item, Level world, @NotNull BlockPos pos) {
         world.playSound(null, this, SoundEvents.SHEEP_SHEAR, player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 1.0F, 1.0F);
         if (!world.isClientSide) {
             setSheared(true);

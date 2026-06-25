@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.client.renderer.player.layer;
+package net.builderdog.ancient_aether.client.renderer.player.layer;
 
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.client.renderer.entity.model.ValkyrieWingsModel;

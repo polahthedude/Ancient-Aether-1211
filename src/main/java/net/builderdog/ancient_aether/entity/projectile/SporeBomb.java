@@ -17,13 +17,18 @@ import org.jetbrains.annotations.NotNull;
 public class SporeBomb extends AbstractDart {
 
     public SporeBomb(EntityType<? extends SporeBomb> type, Level level) {
-        super(type, level, ItemStack.EMPTY);
+        super(type, level);
         setNoGravity(false);
     }
 
     public SporeBomb(Level level, LivingEntity shooter) {
-        super(AncientAetherEntityTypes.SPORE_BOMB.get(), level, shooter, ItemStack.EMPTY);
+        super(AncientAetherEntityTypes.SPORE_BOMB.get(), level, shooter, ItemStack.EMPTY, ItemStack.EMPTY);
         setNoGravity(false);
+    }
+
+    @Override
+    protected @NotNull ItemStack getDefaultPickupItem() {
+        return ItemStack.EMPTY;
     }
 
     @Override

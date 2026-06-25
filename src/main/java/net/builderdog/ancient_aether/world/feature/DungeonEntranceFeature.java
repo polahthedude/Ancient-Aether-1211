@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.world.feature;
+package net.builderdog.ancient_aether.world.feature;
 
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.block.AetherBlocks;

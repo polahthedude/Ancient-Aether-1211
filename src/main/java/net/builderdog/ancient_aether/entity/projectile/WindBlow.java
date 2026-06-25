@@ -62,7 +62,7 @@ public class WindBlow extends Fireball implements ItemSupplier {
                 }
                 f = 0.8F;
             }
-            setDeltaMovement(vec3.add(xPower, yPower, zPower).scale(f));
+            setDeltaMovement(vec3.add(vec3.normalize().scale(this.accelerationPower)).scale(f));
             level().addParticle(getTrailParticle(), d0, d1, d2, 0.0, 0.0, 0.0);
             setPos(d0, d1, d2);
         } else discard();

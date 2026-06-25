@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.resources.registries.placement;
+package net.builderdog.ancient_aether.data.resources.registries.placement;
 
 import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.data.resources.builders.AetherPlacedFeatureBuilders;

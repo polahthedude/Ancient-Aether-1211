@@ -80,37 +80,39 @@
       "charge": 0.4,
       "energy_budget": 0.1
     },
-    "ancient_aether:wynd_zephyr": {
+    "aether:zephyr": {
       "charge": 0.6,
       "energy_budget": 0.16
     }
   },
   "spawners": {
-    "aether_aerwhale": [
+    "creature": [
       {
         "type": "aether:aerwhale",
         "maxCount": 1,
         "minCount": 1,
         "weight": 10
+      },
+      {
+        "type": "ancient_aether:fluffalo",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 16
       }
     ],
-    "aether_darkness_monster": [
+    "monster": [
       {
         "type": "aether:cockatrice",
         "maxCount": 3,
         "minCount": 1,
         "weight": 12
-      }
-    ],
-    "aether_sky_monster": [
+      },
       {
         "type": "aether:zephyr",
         "maxCount": 1,
         "minCount": 1,
         "weight": 20
-      }
-    ],
-    "aether_surface_monster": [
+      },
       {
         "type": "aether:aechor_plant",
         "maxCount": 1,
@@ -144,16 +146,7 @@
     ],
     "ambient": [],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "ancient_aether:fluffalo",
-        "maxCount": 5,
-        "minCount": 2,
-        "weight": 16
-      }
-    ],
     "misc": [],
-    "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

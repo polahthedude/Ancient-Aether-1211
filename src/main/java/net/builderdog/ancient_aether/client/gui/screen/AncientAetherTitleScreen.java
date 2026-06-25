@@ -1,8 +1,8 @@
-﻿package net.builderdog.ancient_aether.client.gui.screen;
+package net.builderdog.ancient_aether.client.gui.screen;
 
 import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.client.AetherSoundEvents;
-import com.aetherteam.aether.client.gui.component.menu.DynamicMenuButton;
+import com.aetherteam.cumulus.client.gui.screen.DynamicMenuButton;
 import com.aetherteam.aether.client.gui.screen.menu.TitleScreenBehavior;
 import com.aetherteam.aether.mixin.mixins.client.accessor.TitleScreenAccessor;
 import com.aetherteam.cumulus.mixin.mixins.client.accessor.SplashRendererAccessor;
@@ -32,7 +32,6 @@ import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings("unchecked")
 public class AncientAetherTitleScreen extends TitleScreen implements TitleScreenBehavior {
-    private static final ResourceLocation PANORAMA_OVERLAY = ResourceLocation.withDefaultNamespace("textures/gui/title/background/panorama_overlay.png");
     private static final ResourceLocation ANCIENT_AETHER_LOGO = ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/title/ancient_aether.png");
     private static final ResourceLocation THE_AETHER_LOGO = ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "textures/gui/title/the_aether.png");
     public static final Music MENU = new Music(AetherSoundEvents.MUSIC_MENU, 20, 600, true);
@@ -40,6 +39,7 @@ public class AncientAetherTitleScreen extends TitleScreen implements TitleScreen
     private AncientAetherModUpdateIndicator modUpdateNotification;
     private boolean alignedLeft;
     private int rows;
+    private long fadeInStart = -1L;
 
     public AncientAetherTitleScreen() {
         ((TitleScreenAccessor) this).aether$setFading(true);
@@ -53,6 +53,7 @@ public class AncientAetherTitleScreen extends TitleScreen implements TitleScreen
     @Override
     protected void init() {
         super.init();
+        fadeInStart = Util.getMillis();
         setupButtons();
         modUpdateNotification = new AncientAetherModUpdateIndicator(this);
         modUpdateNotification.init();
@@ -97,7 +98,12 @@ public class AncientAetherTitleScreen extends TitleScreen implements TitleScreen
         if (minecraft != null && titleScreenAccessor.aether$getSplash() == null) {
             titleScreenAccessor.aether$setSplash(minecraft.getSplashManager().getSplash());
         }
-        float fadeAmount = TitleScreenBehavior.super.handleFading(guiGraphics, this, titleScreenAccessor, panorama, PANORAMA_OVERLAY, partialTicks);
+
+        // Render our custom panorama (PanoramaRenderer.render also blits the overlay internally)
+        this.panorama.render(guiGraphics, this.width, this.height, 1.0F, partialTicks);
+
+        // Calculate fade amount from our own tracking (replaces handleFading)
+        float fadeAmount = (fadeInStart <= 0L) ? 1.0F : Mth.clamp((float)(Util.getMillis() - fadeInStart) / 1000.0F, 0.0F, 1.0F);
         float scale = getScale(this, getMinecraft());
 
         if (AncientAetherConfig.CLIENT.the_aether_title.get()) {
@@ -125,8 +131,14 @@ public class AncientAetherTitleScreen extends TitleScreen implements TitleScreen
                 }
             }
 
+            // Branding rendering (replaces renderRightBranding for left-aligned, kept as-is for centered)
             if (alignedLeft) {
-                TitleScreenBehavior.super.renderRightBranding(guiGraphics, this, font, roundedFadeAmount);
+                BrandingControl.forEachLine(true, true, (brandingLine, branding) ->
+                        guiGraphics.drawString(font, branding, width - font.width(branding) - 2, height - (10 + brandingLine * (font.lineHeight + 1)), 16777215 | roundedFadeAmount)
+                );
+                BrandingControl.forEachAboveCopyrightLine((brandingLine, branding) ->
+                        guiGraphics.drawString(font, branding, width - font.width(branding) - 2, height - (10 + (brandingLine + 1) * (font.lineHeight + 1)), 16777215 | roundedFadeAmount)
+                );
             } else {
                 BrandingControl.forEachLine(true, true, (brandingLine, branding) ->
                         guiGraphics.drawString(font, branding, 2, height - (10 + brandingLine * (font.lineHeight + 1)), 16777215 | roundedFadeAmount)
@@ -137,8 +149,12 @@ public class AncientAetherTitleScreen extends TitleScreen implements TitleScreen
             }
         }
 
-        int xOffset = TitleScreenBehavior.super.handleButtonVisibility(this, fadeAmount);
+        // Button fade + rendering (replaces handleButtonVisibility + renderable loop)
+        int xOffset = 0;
         for (Renderable renderable : renderables) {
+            if (renderable instanceof AbstractWidget widget) {
+                widget.setAlpha(fadeAmount);
+            }
             renderable.render(guiGraphics, mouseX, mouseY, partialTicks);
             if (renderable instanceof AncientAetherMenuButton ancientAetherButton) {
                 if (ancientAetherButton.isMouseOver(mouseX, mouseY)) {
@@ -217,3 +233,4 @@ public class AncientAetherTitleScreen extends TitleScreen implements TitleScreen
         return alignedLeft;
     }
 }
+

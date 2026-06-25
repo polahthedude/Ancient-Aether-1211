@@ -76,31 +76,57 @@
     }
   },
   "spawners": {
-    "aether_aerwhale": [
+    "creature": [
       {
         "type": "aether:aerwhale",
         "maxCount": 1,
         "minCount": 1,
         "weight": 10
+      },
+      {
+        "type": "aether:phyg",
+        "maxCount": 4,
+        "minCount": 3,
+        "weight": 10
+      },
+      {
+        "type": "aether:sheepuff",
+        "maxCount": 4,
+        "minCount": 3,
+        "weight": 12
+      },
+      {
+        "type": "aether:flying_cow",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 12
+      },
+      {
+        "type": "aether:aerbunny",
+        "maxCount": 3,
+        "minCount": 3,
+        "weight": 11
+      },
+      {
+        "type": "aether:moa",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 8
       }
     ],
-    "aether_darkness_monster": [
+    "monster": [
       {
         "type": "aether:cockatrice",
         "maxCount": 3,
         "minCount": 1,
         "weight": 12
-      }
-    ],
-    "aether_sky_monster": [
+      },
       {
         "type": "aether:zephyr",
         "maxCount": 1,
         "minCount": 1,
         "weight": 20
-      }
-    ],
-    "aether_surface_monster": [
+      },
       {
         "type": "aether:aechor_plant",
         "maxCount": 1,
@@ -134,40 +160,7 @@
     ],
     "ambient": [],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "aether:phyg",
-        "maxCount": 4,
-        "minCount": 3,
-        "weight": 10
-      },
-      {
-        "type": "aether:sheepuff",
-        "maxCount": 4,
-        "minCount": 3,
-        "weight": 12
-      },
-      {
-        "type": "aether:flying_cow",
-        "maxCount": 5,
-        "minCount": 2,
-        "weight": 12
-      },
-      {
-        "type": "aether:aerbunny",
-        "maxCount": 3,
-        "minCount": 3,
-        "weight": 11
-      },
-      {
-        "type": "aether:moa",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 8
-      }
-    ],
     "misc": [],
-    "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

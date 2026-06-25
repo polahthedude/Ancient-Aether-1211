@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.client.renderer;
+package net.builderdog.ancient_aether.client.renderer;
 
 import com.aetherteam.aether.attachment.AetherPlayerAttachment;
 import com.aetherteam.aether.client.renderer.accessory.GlovesRenderer;

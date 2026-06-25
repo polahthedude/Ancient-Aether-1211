@@ -84,59 +84,13 @@
     }
   },
   "spawners": {
-    "aether_aerwhale": [
+    "creature": [
       {
         "type": "aether:aerwhale",
         "maxCount": 1,
         "minCount": 1,
         "weight": 10
-      }
-    ],
-    "aether_darkness_monster": [
-      {
-        "type": "aether:cockatrice",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 12
-      }
-    ],
-    "aether_sky_monster": [
-      {
-        "type": "aether:zephyr",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 20
-      }
-    ],
-    "aether_surface_monster": [
-      {
-        "type": "aether:aechor_plant",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 7
       },
-      {
-        "type": "ancient_aether:festive_swet",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 12
-      },
-      {
-        "type": "aether:whirlwind",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 3
-      },
-      {
-        "type": "aether:evil_whirlwind",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 1
-      }
-    ],
-    "ambient": [],
-    "axolotls": [],
-    "creature": [
       {
         "type": "aether:phyg",
         "maxCount": 4,
@@ -174,8 +128,47 @@
         "weight": 16
       }
     ],
+    "monster": [
+      {
+        "type": "aether:cockatrice",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 12
+      },
+      {
+        "type": "aether:zephyr",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 20
+      },
+      {
+        "type": "aether:aechor_plant",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 7
+      },
+      {
+        "type": "ancient_aether:festive_swet",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 12
+      },
+      {
+        "type": "aether:whirlwind",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "aether:evil_whirlwind",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }
+    ],
+    "ambient": [],
+    "axolotls": [],
     "misc": [],
-    "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

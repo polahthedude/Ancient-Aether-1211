@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.resources.registries;
+package net.builderdog.ancient_aether.data.resources.registries;
 
 import com.aetherteam.aether.block.AetherBlocks;
 import com.aetherteam.aether.data.resources.AetherFeatureStates;

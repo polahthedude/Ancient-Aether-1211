@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.client.renderer.entity;
+package net.builderdog.ancient_aether.client.renderer.entity;
 
 import net.builderdog.ancient_aether.entity.projectile.MutatedAechorNeedle;
 import net.minecraft.client.renderer.entity.ArrowRenderer;

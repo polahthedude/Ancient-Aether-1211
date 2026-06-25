@@ -51,7 +51,7 @@ public class AncientAetherCreativeModeTabs {
             putAfter(event, AncientAetherBlocks.AEROGEL_GLASS.get(), AncientAetherBlocks.AEROGEL_GLASS_PANE.get());
             putAfter(event, AncientAetherBlocks.AEROGEL_GLASS_PANE.get(), AncientAetherBlocks.AEROGEL_GLASS_DOOR.get());
             putAfter(event, AncientAetherBlocks.AEROGEL_GLASS_DOOR.get(), AncientAetherBlocks.AEROGEL_GLASS_TRAPDOOR.get());
-            putAfter(event, AncientAetherBlocks.FLUFFALO_WOOL.get(), AncientAetherBlocks.FLUFFALO_WOOL.get());
+            putAfter(event, AncientAetherBlocks.AEROGEL_GLASS_TRAPDOOR.get(), AncientAetherBlocks.FLUFFALO_WOOL.get());
             putAfter(event, AncientAetherBlocks.FLUFFALO_WOOL.get(), AncientAetherBlocks.FLUFFALO_CARPET.get());
         }
 
@@ -119,8 +119,8 @@ public class AncientAetherCreativeModeTabs {
             putAfter(event, AetherBlocks.AMBROSIUM_ORE.get(), AncientAetherBlocks.AETHER_QUARTZ_ORE.get());
             putAfter(event, AetherBlocks.GRAVITITE_ORE.get(), AncientAetherBlocks.VALKYRUM_ORE.get());
             putAfter(event, AncientAetherBlocks.VALKYRUM_ORE.get(), AetherBlocks.AEROGEL.get());
-            event.getEntries().putAfter(new ItemStack(AetherBlocks.GOLDEN_OAK_LOG.get()), new ItemStack(AncientAetherBlocks.HIGHSPROOT_LOG.get()), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.getEntries().putAfter(new ItemStack(AncientAetherBlocks.HIGHSPROOT_LOG.get()), new ItemStack(AncientAetherBlocks.SAKURA_LOG.get()), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(new ItemStack(AetherBlocks.GOLDEN_OAK_LOG.get()), new ItemStack(AncientAetherBlocks.HIGHSPROOT_LOG.get()), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(new ItemStack(AncientAetherBlocks.HIGHSPROOT_LOG.get()), new ItemStack(AncientAetherBlocks.SAKURA_LOG.get()), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
             putAfter(event, AetherBlocks.GOLDEN_OAK_LEAVES.get(), AncientAetherBlocks.SKYROOT_PINE_LEAVES.get());
             putAfter(event, AetherBlocks.SKYROOT_LEAVES.get(), AncientAetherBlocks.CRYSTAL_SKYROOT_LEAVES.get());
             putAfter(event, AncientAetherBlocks.CRYSTAL_SKYROOT_LEAVES.get(), AncientAetherBlocks.ENCHANTED_SKYROOT_LEAVES.get());
@@ -167,8 +167,6 @@ public class AncientAetherCreativeModeTabs {
 
         if (tab == AetherCreativeTabs.AETHER_REDSTONE_BLOCKS.get()) {
             putAfter(event, AetherBlocks.INCUBATOR.get(), AncientAetherBlocks.WIND_BLOWER.get());
-            putBefore(event, AetherBlocks.ALTAR.get(), AncientAetherBlocks.FLUFFALO_WOOL.get());
-            event.getEntries().putAfter(new ItemStack(AncientAetherBlocks.SLIDER_PROTOTYPE.get()), new ItemStack(AncientAetherBlocks.SLIDER_PROTOTYPE.get()), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
         }
 
         if (tab == AetherCreativeTabs.AETHER_EQUIPMENT_AND_UTILITIES.get()) {
@@ -198,13 +196,10 @@ public class AncientAetherCreativeModeTabs {
             putAfter(event, AetherItems.HOLY_SWORD.get(), AetherItems.VAMPIRE_BLADE.get());
             putAfter(event, AetherItems.VAMPIRE_BLADE.get(), AncientAetherItems.ANCIENT_SWORD.get());
             putAfter(event, AncientAetherItems.ANCIENT_SWORD.get(), AetherItems.CANDY_CANE_SWORD.get());
-            putAfter(event, AetherItems.GOLDEN_DART_SHOOTER.get(), AetherItems.POISON_DART_SHOOTER.get());
-            putAfter(event, AetherItems.POISON_DART_SHOOTER.get(), AetherItems.ENCHANTED_DART_SHOOTER.get());
             putAfter(event, AetherItems.ENCHANTED_DART_SHOOTER.get(), AncientAetherItems.AERONAUTIC_DART_SHOOTER.get());
             putAfter(event, AetherItems.WHITE_MOA_EGG.get(), AncientAetherItems.TURQUOISE_MOA_EGG.get());
             putAfter(event, AncientAetherItems.TURQUOISE_MOA_EGG.get(), AncientAetherItems.TEAL_MOA_EGG.get());
             putAfter(event, AncientAetherItems.TEAL_MOA_EGG.get(), AncientAetherItems.SKY_BLUE_MOA_EGG.get());
-            putAfter(event, AncientAetherItems.SKY_BLUE_MOA_EGG.get(), AetherItems.BLUE_MOA_EGG.get());
             putAfter(event, AetherItems.BLUE_MOA_EGG.get(), AncientAetherItems.LAVENDER_MOA_EGG.get());
             putAfter(event, AncientAetherItems.LAVENDER_MOA_EGG.get(), AncientAetherItems.SAKURA_MOA_EGG.get());
             putAfter(event, AncientAetherItems.SAKURA_MOA_EGG.get(), AncientAetherItems.VIOLET_MOA_EGG.get());
@@ -224,9 +219,6 @@ public class AncientAetherCreativeModeTabs {
             remove(event, AetherItems.VALKYRIE_LEGGINGS.get());
             remove(event, AetherItems.VALKYRIE_BOOTS.get());
             remove(event, AetherItems.VALKYRIE_GLOVES.get());
-            putAfter(event, AetherItems.IRON_RING.get(), AetherItems.GOLDEN_RING.get());
-            putAfter(event, AetherItems.GOLDEN_RING.get(), AetherItems.ZANITE_RING.get());
-            putAfter(event, AetherItems.ZANITE_RING.get(), AetherItems.ICE_RING.get());
             putAfter(event, AetherItems.ICE_RING.get(), AncientAetherItems.VALKYRUM_RING.get());
             putAfter(event, AncientAetherItems.VALKYRUM_RING.get(), AncientAetherItems.HERMES_RING.get());
             putAfter(event, AncientAetherItems.HERMES_RING.get(), AncientAetherItems.WARRIOR_RING.get());
@@ -237,14 +229,12 @@ public class AncientAetherCreativeModeTabs {
             putAfter(event, AncientAetherItems.HERMES_PENDANT.get(), AncientAetherItems.WARRIOR_PENDANT.get());
             putAfter(event, AncientAetherItems.WARRIOR_PENDANT.get(), AncientAetherItems.GROWTH_PENDANT.get());
             putAfter(event, AncientAetherItems.GROWTH_PENDANT.get(), AncientAetherItems.ANCIENT_PENDANT.get());
-            putAfter(event, AetherItems.IRON_BUBBLE.get(), AetherItems.REGENERATION_STONE.get());
             putAfter(event, AetherItems.REGENERATION_STONE.get(), AncientAetherItems.STRENGTH_STONE.get());
             putAfter(event, AetherItems.GRAVITITE_GLOVES.get(), AncientAetherItems.VALKYRUM_HELMET.get());
             putAfter(event, AncientAetherItems.VALKYRUM_HELMET.get(), AncientAetherItems.VALKYRUM_CHESTPLATE.get());
             putAfter(event, AncientAetherItems.VALKYRUM_CHESTPLATE.get(), AncientAetherItems.VALKYRUM_LEGGINGS.get());
             putAfter(event, AncientAetherItems.VALKYRUM_LEGGINGS.get(), AncientAetherItems.VALKYRUM_BOOTS.get());
             putAfter(event, AncientAetherItems.VALKYRUM_BOOTS.get(), AncientAetherItems.VALKYRUM_GLOVES.get());
-            putAfter(event, AetherItems.VALKYRIE_CAPE.get(), AetherItems.INVISIBILITY_CLOAK.get());
             putAfter(event, AetherItems.SHIELD_OF_REPULSION.get(), AncientAetherItems.SHIELD_OF_INEBRIATION.get());
             putAfter(event, AncientAetherItems.SHIELD_OF_INEBRIATION.get(), AncientAetherItems.SHIELD_OF_REMEDIATION.get());
         }
@@ -272,7 +262,7 @@ public class AncientAetherCreativeModeTabs {
 
         if (tab == AetherCreativeTabs.AETHER_SPAWN_EGGS.get()) {
             remove(event, AetherItems.WHITE_MOA_EGG.get());
-            event.getEntries().putFirst(new ItemStack(AetherItems.WHITE_MOA_EGG.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertFirst(new ItemStack(AetherItems.WHITE_MOA_EGG.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             putAfter(event, AetherItems.WHITE_MOA_EGG.get(), AncientAetherItems.TURQUOISE_MOA_EGG.get());
             putAfter(event, AncientAetherItems.TURQUOISE_MOA_EGG.get(), AncientAetherItems.TEAL_MOA_EGG.get());
             putAfter(event, AncientAetherItems.TEAL_MOA_EGG.get(), AncientAetherItems.SKY_BLUE_MOA_EGG.get());
@@ -288,14 +278,14 @@ public class AncientAetherCreativeModeTabs {
     }
 
     public static void remove(BuildCreativeModeTabContentsEvent event, ItemLike entry) {
-        event.getEntries().remove(new ItemStack(entry));
+        event.remove(new ItemStack(entry), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 
     public static void putBefore(BuildCreativeModeTabContentsEvent event, ItemLike beforeEntry, ItemLike entry) {
-        event.getEntries().putBefore(new ItemStack(beforeEntry), new ItemStack(entry), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+        event.insertBefore(new ItemStack(beforeEntry), new ItemStack(entry), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 
     public static void putAfter(BuildCreativeModeTabContentsEvent event, ItemLike afterEntry, ItemLike entry) {
-        event.getEntries().putAfter(new ItemStack(afterEntry), new ItemStack(entry), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+        event.insertAfter(new ItemStack(afterEntry), new ItemStack(entry), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 }

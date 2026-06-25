@@ -3,28 +3,38 @@ package net.builderdog.ancient_aether.client.event.hooks;
 import com.aetherteam.aether.attachment.AetherDataAttachments;
 import com.aetherteam.aether.item.EquipmentUtil;
 import com.aetherteam.aether.item.accessories.AccessoryItem;
-import com.aetherteam.aether.mixin.mixins.client.accessor.ItemInHandRendererAccessor;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.AccessoriesContainer;
 import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
 import io.wispforest.accessories.api.client.AccessoryRenderer;
 import net.builderdog.ancient_aether.client.renderer.accessory.ShieldRenderer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.saveddata.maps.MapId;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import org.joml.Matrix4f;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
 
 public class HandRenderHooks {
+    private static final RenderType MAP_BACKGROUND = RenderType.text(ResourceLocation.withDefaultNamespace("textures/map/map_background.png"));
+    private static final RenderType MAP_BACKGROUND_CHECKERBOARD = RenderType.text(ResourceLocation.withDefaultNamespace("textures/map/map_background_checkerboard.png"));
 
     public static void renderShieldHandOverlay(ItemInHandRenderer itemInHandRenderer, @Nullable AbstractClientPlayer player, InteractionHand hand, float pitch, float swingProgress, float equippedProgress, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (player != null) {
@@ -38,7 +48,7 @@ public class HandRenderHooks {
                         if (container != null && container.shouldRender(id)) {
                             AccessoryRenderer renderer = AccessoriesRendererRegistry.getRenderer(itemStack.getItem());
                             if (renderer instanceof ShieldRenderer shieldRenderer) {
-                                ItemStack heldItem = hand == InteractionHand.MAIN_HAND ? ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getMainHandItem() : ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getOffHandItem();
+                                ItemStack heldItem = hand == InteractionHand.MAIN_HAND ? player.getMainHandItem() : player.getOffhandItem();
                                 renderArmWithItem(itemInHandRenderer, shieldRenderer, itemStack, player, heldItem, hand, pitch, swingProgress, equippedProgress, poseStack, buffer, packedLight, HandRenderType.SHIELD);
                             }
                         }
@@ -58,7 +68,7 @@ public class HandRenderHooks {
                     renderPlayerArm(renderer, glovesStack, player, poseStack, buffer, combinedLight, swingProgress, equippedProgress, humanoidarm, handRenderType);
                 }
             } else if (heldItem.is(Items.FILLED_MAP)) {
-                if (isMainHand && ((ItemInHandRendererAccessor) itemInHandRenderer).aether$getOffHandItem().isEmpty()) {
+                if (isMainHand && player.getOffhandItem().isEmpty()) {
                     renderTwoHandedMap(itemInHandRenderer, renderer, glovesStack, player, heldItem, poseStack, buffer, combinedLight, swingProgress, equippedProgress, pitch, handRenderType);
                 } else {
                     renderOneHandedMap(itemInHandRenderer, renderer, glovesStack, player, heldItem, poseStack, buffer, combinedLight, swingProgress, equippedProgress, humanoidarm, handRenderType);
@@ -101,7 +111,7 @@ public class HandRenderHooks {
         float f1 = -0.2F * Mth.sin(swingProgress * Mth.PI);
         float f2 = -0.4F * Mth.sin(f * Mth.PI);
         poseStack.translate(0.0F, -f1 / 2.0F, f2);
-        float f3 = ((ItemInHandRendererAccessor) itemInHandRenderer).callCalculateMapTilt(pitch);
+        float f3 = calculateMapTilt(pitch);
         poseStack.translate(0.0F, 0.04F + equippedProgress * -1.2F + f3 * -0.5F, -0.72F);
         poseStack.mulPose(Axis.XP.rotationDegrees(f3 * -85.0F));
 
@@ -114,7 +124,7 @@ public class HandRenderHooks {
         float f4 = Mth.sin(f * Mth.PI);
         poseStack.mulPose(Axis.XP.rotationDegrees(f4 * 20.0F));
         poseStack.scale(2.0F, 2.0F, 2.0F);
-        ((ItemInHandRendererAccessor) itemInHandRenderer).callRenderMap(poseStack, buffer, combinedLight, heldItem);
+        renderMap(poseStack, buffer, combinedLight, heldItem);
     }
 
     public static void renderOneHandedMap(ItemInHandRenderer itemInHandRenderer, AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, ItemStack heldItem, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, float swingProgress, float equippedProgress, HumanoidArm arm, HandRenderType handRenderType) {
@@ -136,8 +146,40 @@ public class HandRenderHooks {
         poseStack.translate(f * f3, f4 - 0.3F * f2, f5);
         poseStack.mulPose(Axis.XP.rotationDegrees(f2 * -45.0F));
         poseStack.mulPose(Axis.YP.rotationDegrees(f * f2 * -30.0F));
-        ((ItemInHandRendererAccessor) itemInHandRenderer).callRenderMap(poseStack, buffer, combinedLight, heldItem);
+        renderMap(poseStack, buffer, combinedLight, heldItem);
         poseStack.popPose();
+    }
+
+    private static float calculateMapTilt(float pitch) {
+        float value = 1.0F - pitch / 45.0F + 0.1F;
+        value = Mth.clamp(value, 0.0F, 1.0F);
+        return -Mth.cos(value * (float) Math.PI) * 0.5F + 0.5F;
+    }
+
+    private static void renderMap(PoseStack poseStack, MultiBufferSource buffer, int packedLight, ItemStack stack) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null) {
+            return;
+        }
+
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.scale(0.38F, 0.38F, 0.38F);
+        poseStack.translate(-0.5F, -0.5F, 0.0F);
+        poseStack.scale(0.0078125F, 0.0078125F, 0.0078125F);
+
+        MapId mapId = stack.get(DataComponents.MAP_ID);
+        MapItemSavedData mapData = MapItem.getSavedData(stack, minecraft.level);
+        VertexConsumer vertexConsumer = buffer.getBuffer(mapData == null ? MAP_BACKGROUND : MAP_BACKGROUND_CHECKERBOARD);
+        Matrix4f matrix4f = poseStack.last().pose();
+        vertexConsumer.addVertex(matrix4f, -7.0F, 135.0F, 0.0F).setColor(-1).setUv(0.0F, 1.0F).setLight(packedLight);
+        vertexConsumer.addVertex(matrix4f, 135.0F, 135.0F, 0.0F).setColor(-1).setUv(1.0F, 1.0F).setLight(packedLight);
+        vertexConsumer.addVertex(matrix4f, 135.0F, -7.0F, 0.0F).setColor(-1).setUv(1.0F, 0.0F).setLight(packedLight);
+        vertexConsumer.addVertex(matrix4f, -7.0F, -7.0F, 0.0F).setColor(-1).setUv(0.0F, 0.0F).setLight(packedLight);
+
+        if (mapData != null) {
+            minecraft.gameRenderer.getMapRenderer().render(poseStack, buffer, mapId, mapData, false, packedLight);
+        }
     }
 
     public static void renderMapHand(AccessoryRenderer renderer, ItemStack glovesStack, AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer, int combinedLight, HumanoidArm arm, HandRenderType handRenderType) {

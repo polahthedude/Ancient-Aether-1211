@@ -11,19 +11,11 @@
     "tunnel_processors": "aether:gold_tunnel"
   },
   "spawn_overrides": {
-    "aether_aerwhale": {
+    "creature": {
       "bounding_box": "full",
       "spawns": []
     },
-    "aether_darkness_monster": {
-      "bounding_box": "full",
-      "spawns": []
-    },
-    "aether_sky_monster": {
-      "bounding_box": "full",
-      "spawns": []
-    },
-    "aether_surface_monster": {
+    "monster": {
       "bounding_box": "full",
       "spawns": []
     },
@@ -35,15 +27,7 @@
       "bounding_box": "full",
       "spawns": []
     },
-    "creature": {
-      "bounding_box": "full",
-      "spawns": []
-    },
     "misc": {
-      "bounding_box": "full",
-      "spawns": []
-    },
-    "monster": {
       "bounding_box": "full",
       "spawns": []
     },

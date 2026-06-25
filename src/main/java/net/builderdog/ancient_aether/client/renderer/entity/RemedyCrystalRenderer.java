@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.client.renderer.entity;
+package net.builderdog.ancient_aether.client.renderer.entity;
 
 import com.aetherteam.aether.client.renderer.entity.AbstractCrystalRenderer;
 import com.aetherteam.aether.client.renderer.entity.model.CrystalModel;

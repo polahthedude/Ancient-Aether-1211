@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.resources.registries.placement;
+package net.builderdog.ancient_aether.data.resources.registries.placement;
 
 import com.aetherteam.aether.data.resources.registries.AetherConfiguredFeatures;
 import com.aetherteam.nitrogen.data.resources.builders.NitrogenPlacedFeatureBuilders;

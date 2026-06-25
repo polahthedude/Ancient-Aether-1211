@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.providers;
+package net.builderdog.ancient_aether.data.providers;
 
 import com.aetherteam.aether.Aether;
 import com.aetherteam.aether.block.dungeon.DoorwayBlock;

@@ -1,6 +1,6 @@
 package net.builderdog.ancient_aether.world.structure.processor;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.builderdog.ancient_aether.world.structure.AncientAetherStructureProcessors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 public class RemoveWaterloggingProcessor extends StructureProcessor {
     public static final RemoveWaterloggingProcessor INSTANCE = new RemoveWaterloggingProcessor();
 
-    public static final Codec<RemoveWaterloggingProcessor> CODEC = Codec.unit(RemoveWaterloggingProcessor.INSTANCE);
+    public static final MapCodec<RemoveWaterloggingProcessor> CODEC = MapCodec.unit(RemoveWaterloggingProcessor.INSTANCE);
 
     @Nullable
     @Override

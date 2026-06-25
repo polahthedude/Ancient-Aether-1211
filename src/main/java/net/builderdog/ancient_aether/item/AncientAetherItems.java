@@ -4,8 +4,9 @@ import com.aetherteam.aether.client.AetherSoundEvents;
 import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.item.accessories.cape.CapeItem;
 import com.aetherteam.aether.item.accessories.gloves.GlovesItem;
+import com.aetherteam.aether.item.components.AetherDataComponents;
+import com.aetherteam.aether.item.components.DungeonKind;
 import com.aetherteam.aether.item.food.GummySwetItem;
-import com.aetherteam.aether.item.miscellaneous.DungeonKeyItem;
 import com.aetherteam.aether.item.miscellaneous.MoaEggItem;
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.block.AncientAetherBlocks;
@@ -54,7 +55,7 @@ public class AncientAetherItems {
     public static final DeferredItem<Item> VALKYRIE_BRICK = ITEMS.register("valkyrie_brick", () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> GRAPES = ITEMS.register("grapes", () -> new ItemNameBlockItem(AncientAetherBlocks.GRAPE_VINE.get(), (new Item.Properties().food((new FoodProperties.Builder()).nutrition(3).saturationModifier(0.6F).build()))));
-    public static final DeferredItem<Item> SLAMMBERRY = ITEMS.register("slammberry", () -> new SlammrootFruitItem(new Item.Properties().food((new FoodProperties.Builder()).alwaysEat().effect(() -> new MobEffectInstance(AncientAetherEffects.NATURES_BOOST, 60, 0), 1.0F).build())));
+    public static final DeferredItem<Item> SLAMMBERRY = ITEMS.register("slammberry", () -> new SlammrootFruitItem(new Item.Properties().food((new FoodProperties.Builder()).alwaysEdible().effect(() -> new MobEffectInstance(AncientAetherEffects.NATURES_BOOST, 60, 0), 1.0F).build())));
     public static final DeferredItem<Item> FESTIVE_GUMMY_SWET = ITEMS.register("festive_gummy_swet", GummySwetItem::new);
 
     public static final DeferredItem<SwordItem> VALKYRUM_SWORD = ITEMS.register("valkyrum_sword", ValkyrumSwordItem::new);
@@ -106,8 +107,8 @@ public class AncientAetherItems {
     public static final DeferredItem<Item> ANCIENT_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.register("ancient_armor_trim_smithing_template", () -> SmithingTemplateItem.createArmorTrimTemplate(AncientAetherTrimPatterns.ANCIENT));
 
     public static final DeferredItem<Item> ANCIENT_RUNE = ITEMS.register("ancient_rune", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> LABORATORY_DUNGEON_KEY = ITEMS.register("laboratory_dungeon_key", () -> new DungeonKeyItem(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "laboratory"), new Item.Properties().stacksTo(1).fireResistant()));
-    public static final DeferredItem<Item> ANCIENT_DUNGEON_KEY = ITEMS.register("ancient_dungeon_key", () -> new DungeonKeyItem(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "ancient"), new Item.Properties().stacksTo(1).fireResistant()));
+    public static final DeferredItem<Item> LABORATORY_DUNGEON_KEY = ITEMS.register("laboratory_dungeon_key", () -> new Item(new Item.Properties().stacksTo(1).fireResistant().component(AetherDataComponents.DUNGEON_KIND, new DungeonKind(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "laboratory")))));
+    public static final DeferredItem<Item> ANCIENT_DUNGEON_KEY = ITEMS.register("ancient_dungeon_key", () -> new Item(new Item.Properties().stacksTo(1).fireResistant().component(AetherDataComponents.DUNGEON_KIND, new DungeonKind(ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "ancient")))));
 
     public static final DeferredItem<Item> HIGHSPROOT_BOAT = ITEMS.register("highsproot_boat", () -> new AncientAetherBoatItem(false, new Item.Properties().stacksTo(1), AncientAetherBoat.Type.HIGHLANDS_PINE));
     public static final DeferredItem<Item> HIGHSPROOT_CHEST_BOAT = ITEMS.register("highsproot_chest_boat", () -> new AncientAetherBoatItem(true, new Item.Properties().stacksTo(1),  AncientAetherBoat.Type.HIGHLANDS_PINE));

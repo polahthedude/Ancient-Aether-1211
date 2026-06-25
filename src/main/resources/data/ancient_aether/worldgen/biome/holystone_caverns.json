@@ -60,7 +60,7 @@
     }
   },
   "spawners": {
-    "aether_aerwhale": [
+    "creature": [
       {
         "type": "aether:aerwhale",
         "maxCount": 1,
@@ -68,15 +68,13 @@
         "weight": 10
       }
     ],
-    "aether_darkness_monster": [
+    "monster": [
       {
         "type": "aether:cockatrice",
         "maxCount": 3,
         "minCount": 1,
         "weight": 12
-      }
-    ],
-    "aether_sky_monster": [
+      },
       {
         "type": "aether:zephyr",
         "maxCount": 1,
@@ -84,12 +82,9 @@
         "weight": 20
       }
     ],
-    "aether_surface_monster": [],
     "ambient": [],
     "axolotls": [],
-    "creature": [],
     "misc": [],
-    "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.generators;
+package net.builderdog.ancient_aether.data.generators;
 
 import com.aetherteam.aether.block.AetherBlocks;
 import net.builderdog.ancient_aether.AncientAether;

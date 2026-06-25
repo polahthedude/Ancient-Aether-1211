@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.resources.registries;
+package net.builderdog.ancient_aether.data.resources.registries;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.item.AncientAetherItems;
@@ -40,7 +40,7 @@ public class AncientAetherTrimPatterns extends TrimPatterns {
         register(context, AncientAetherItems.ANCIENT_ARMOR_TRIM_SMITHING_TEMPLATE.get(), ANCIENT);
     }
 
-    private static void register(BootstrapContext<TrimPattern> context, Item item, ResourceKey<TrimPattern> patternKey) {
+    public static void register(BootstrapContext<TrimPattern> context, Item item, ResourceKey<TrimPattern> patternKey) {
         TrimPattern trimpattern = new TrimPattern(patternKey.location(), BuiltInRegistries.ITEM.wrapAsHolder(item), Component.translatable(Util.makeDescriptionId("trim_pattern", patternKey.location())), false);
         context.register(patternKey, trimpattern);
     }

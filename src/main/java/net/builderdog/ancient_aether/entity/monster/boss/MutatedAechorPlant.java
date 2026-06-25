@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.entity.monster.boss;
+package net.builderdog.ancient_aether.entity.monster.boss;
 
 import com.aetherteam.aether.block.AetherBlocks;
 import com.aetherteam.aether.effect.AetherEffects;
@@ -18,7 +18,7 @@ import net.builderdog.ancient_aether.entity.projectile.RemedyCrystal;
 import net.builderdog.ancient_aether.entity.projectile.SporeBomb;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -100,10 +100,10 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
     public void push(double x, double y, double z) {}
 
     @Override
-    protected void jumpFromGround() {}
+    public void jumpFromGround() {}
 
     @Override
-    public boolean canBeLeashed(@NotNull Player player) {
+    public boolean canBeLeashed() {
         return false;
     }
 
@@ -142,11 +142,6 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
 
     public float getSinageAdd() {
         return sinageAdd;
-    }
-
-    @Override
-    protected float getStandingEyeHeight(@NotNull Pose pose, EntityDimensions size) {
-        return size.height / 1.15F;
     }
 
     @Override
@@ -250,7 +245,7 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
     @SuppressWarnings("deprecation")
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag tag) {
+    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
         setBossName(AncientAetherBossNameGenerator.generateMutatedAechorName(getRandom()));
         setPos(Vec3.atBottomCenterOf(blockPosition()));
         return spawnData;
@@ -431,7 +426,7 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Active", isActive());
         tag.putInt("Size", getSize());
-        addBossSaveData(tag);
+        addBossSaveData(tag, this.registryAccess());
     }
 
     @Override
@@ -443,15 +438,15 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
         if (tag.contains("Size")) {
             setSize(tag.getInt("Size"));
         }
-        readBossSaveData(tag);
+        readBossSaveData(tag, this.registryAccess());
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        getEntityData().define(DATA_ACTIVE_ID, false);
-        getEntityData().define(DATA_BOSS_NAME_ID, Component.literal("Mutated Aechor Plant"));
-        getEntityData().define(DATA_SIZE_ID, 0);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ACTIVE_ID, false);
+        builder.define(DATA_BOSS_NAME_ID, Component.literal("Mutated Aechor Plant"));
+        builder.define(DATA_SIZE_ID, 0);
     }
 
     @Override
@@ -463,17 +458,17 @@ public class MutatedAechorPlant extends PathfinderMob implements AetherBossMob<M
     }
 
     @Override
-    public void writeSpawnData(FriendlyByteBuf buffer) {
+    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
         CompoundTag tag = new CompoundTag();
-        addBossSaveData(tag);
+        addBossSaveData(tag, this.registryAccess());
         buffer.writeNbt(tag);
     }
 
     @Override
-    public void readSpawnData(FriendlyByteBuf additionalData) {
+    public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         CompoundTag tag = additionalData.readNbt();
         if (tag != null) {
-            readBossSaveData(tag);
+            readBossSaveData(tag, this.registryAccess());
         }
     }
 

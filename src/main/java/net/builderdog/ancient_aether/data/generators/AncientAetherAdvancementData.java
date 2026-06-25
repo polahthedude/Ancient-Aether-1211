@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.data.generators;
+package net.builderdog.ancient_aether.data.generators;
 
 import com.aetherteam.aether.Aether;
 import com.aetherteam.aether.data.resources.registries.AetherBiomes;
@@ -15,9 +15,12 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
@@ -43,23 +46,23 @@ public class AncientAetherAdvancementData extends AdvancementProvider {
                             Component.translatable("advancement.ancient_aether.aether_biomes.desc"),
                             null,
                             AdvancementType.GOAL, true, true, false)
-                    .addCriterion("skyroot_meadow", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AetherBiomes.SKYROOT_MEADOW)))
-                    .addCriterion("skyroot_grove", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AetherBiomes.SKYROOT_GROVE)))
-                    .addCriterion("skyroot_forest", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AetherBiomes.SKYROOT_FOREST)))
-                    .addCriterion("skyroot_woodland", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AetherBiomes.SKYROOT_WOODLAND)))
-                    .addCriterion("sun_forest", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.SUN_FOREST)))
-                    .addCriterion("wyndcap_taiga", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.WYNDCAP_TAIGA)))
-                    .addCriterion("festive_wyndcap_taiga", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.FESTIVE_WYNDCAP_TAIGA)))
-                    .addCriterion("wyndcap_highland", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.WYNDCAP_HIGHLAND)))
-                    .addCriterion("wyndcap_peaks", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.WYNDCAP_PEAKS)))
-                    .addCriterion("skyroot_jungle", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.WYNDCAP_HIGHLAND)))
-                    .addCriterion("sakura_jungle", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.WYNDCAP_PEAKS)))
-                    .addCriterion("elevated_clearing", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.ELEVATED_CLEARING)))
-                    .addCriterion("elevated_forest", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.ELEVATED_FOREST)))
-                    .addCriterion("sky_lake", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.SKY_LAKE)))
-                    .addCriterion("holystone_caverns", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.HOLYSTONE_CAVERNS)))
-                    .addCriterion("frozen_caverns", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.FROZEN_CAVERNS)))
-                    .addCriterion("elevated_caverns", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(AncientAetherBiomes.ELEVATED_CAVERNS)))
+                    .addCriterion("skyroot_meadow", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AetherBiomes.SKYROOT_MEADOW))))
+                    .addCriterion("skyroot_grove", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AetherBiomes.SKYROOT_GROVE))))
+                    .addCriterion("skyroot_forest", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AetherBiomes.SKYROOT_FOREST))))
+                    .addCriterion("skyroot_woodland", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AetherBiomes.SKYROOT_WOODLAND))))
+                    .addCriterion("sun_forest", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.SUN_FOREST))))
+                    .addCriterion("wyndcap_taiga", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.WYNDCAP_TAIGA))))
+                    .addCriterion("festive_wyndcap_taiga", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.FESTIVE_WYNDCAP_TAIGA))))
+                    .addCriterion("wyndcap_highland", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.WYNDCAP_HIGHLAND))))
+                    .addCriterion("wyndcap_peaks", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.WYNDCAP_PEAKS))))
+                    .addCriterion("skyroot_jungle", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.WYNDCAP_HIGHLAND))))
+                    .addCriterion("sakura_jungle", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.WYNDCAP_PEAKS))))
+                    .addCriterion("elevated_clearing", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.ELEVATED_CLEARING))))
+                    .addCriterion("elevated_forest", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.ELEVATED_FOREST))))
+                    .addCriterion("sky_lake", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.SKY_LAKE))))
+                    .addCriterion("holystone_caverns", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.HOLYSTONE_CAVERNS))))
+                    .addCriterion("frozen_caverns", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.FROZEN_CAVERNS))))
+                    .addCriterion("elevated_caverns", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(provider.lookupOrThrow(Registries.BIOME).getOrThrow(AncientAetherBiomes.ELEVATED_CAVERNS))))
                     .save(consumer, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "aether_biomes"), existingFileHelper);
 
             Advancement.Builder.advancement()
@@ -118,7 +121,7 @@ public class AncientAetherAdvancementData extends AdvancementProvider {
                             Component.translatable("advancement.ancient_aether.find_sentry_laboratory.desc"),
                             null,
                             AdvancementType.GOAL, true, true, false)
-                    .addCriterion("sentry_laboratory", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(AncientAetherStructures.SENTRY_LABORATORY)))
+                    .addCriterion("sentry_laboratory", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(provider.lookupOrThrow(Registries.STRUCTURE).getOrThrow(AncientAetherStructures.SENTRY_LABORATORY))))
                     .save(consumer, ResourceLocation.fromNamespaceAndPath(AncientAether.MODID, "find_sentry_laboratory"), existingFileHelper);
 
             Advancement.Builder.advancement()

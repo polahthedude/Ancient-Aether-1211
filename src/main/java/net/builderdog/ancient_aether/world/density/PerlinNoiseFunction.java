@@ -1,6 +1,7 @@
 package net.builderdog.ancient_aether.world.density;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.builderdog.ancient_aether.mixin.common.accessor.PerlinNoiseAccessor;
 import net.minecraft.util.KeyDispatchDataCodec;
@@ -12,14 +13,15 @@ import org.jetbrains.annotations.NotNull;
 
 public class PerlinNoiseFunction implements DensityFunction {
 
-    public static final KeyDispatchDataCodec<PerlinNoiseFunction> CODEC = KeyDispatchDataCodec.of(RecordCodecBuilder.mapCodec(
+    public static final MapCodec<PerlinNoiseFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                             NormalNoise.NoiseParameters.DIRECT_CODEC.fieldOf("noise").forGetter((func) -> func.params),
                             Codec.DOUBLE.fieldOf("xz_scale").forGetter((func) -> func.xzScale),
                             Codec.DOUBLE.fieldOf("y_scale").forGetter((func) -> func.yScale),
                             Codec.LONG.fieldOf("seed").forGetter((func) -> func.seed)
                     )
-                    .apply(instance, PerlinNoiseFunction::new)));
+                    .apply(instance, PerlinNoiseFunction::new));
+    public static final KeyDispatchDataCodec<PerlinNoiseFunction> CODEC = KeyDispatchDataCodec.of(MAP_CODEC);
 
     public final PerlinNoise noise;
     public final NormalNoise.NoiseParameters params;

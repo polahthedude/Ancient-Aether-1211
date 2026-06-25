@@ -295,10 +295,10 @@ public class AncientAetherItemTagData extends ItemTagsProvider {
                 AncientAetherBlocks.HIGHSPROOT_FENCE.get().asItem(),
                 AncientAetherBlocks.SAKURA_FENCE.get().asItem()
         );
-        tag(Tags.Items.GLASS).add(
+        tag(Tags.Items.GLASS_BLOCKS).add(
                 AncientAetherBlocks.AEROGEL_GLASS.get().asItem()
         );
-        tag(Tags.Items.GLASS_COLORLESS).add(
+        tag(Tags.Items.GLASS_BLOCKS_COLORLESS).add(
                 AncientAetherBlocks.AEROGEL_GLASS.get().asItem()
         );
         tag(Tags.Items.GLASS_PANES).add(
@@ -307,7 +307,7 @@ public class AncientAetherItemTagData extends ItemTagsProvider {
         tag(Tags.Items.GLASS_PANES_COLORLESS).add(
                 AncientAetherBlocks.AEROGEL_GLASS_PANE.get().asItem()
         );
-        tag(Tags.Items.INGOTS_BRICK).add(
+        tag(Tags.Items.BRICKS_NORMAL).add(
                 AncientAetherItems.VALKYRIE_BRICK.get()
         );
         tag(Tags.Items.ORE_RATES_SINGULAR).add(
@@ -321,16 +321,16 @@ public class AncientAetherItemTagData extends ItemTagsProvider {
         tag(Tags.Items.STORAGE_BLOCKS).add(
                 AncientAetherBlocks.VALKYRUM_BLOCK.get().asItem()
         );
-        tag(Tags.Items.ARMORS_HELMETS).add(
+        tag(ItemTags.HEAD_ARMOR).add(
                 AncientAetherItems.VALKYRUM_HELMET.get()
         );
-        tag(Tags.Items.ARMORS_CHESTPLATES).add(
+        tag(ItemTags.CHEST_ARMOR).add(
                 AncientAetherItems.VALKYRUM_CHESTPLATE.get()
         );
-        tag(Tags.Items.ARMORS_LEGGINGS).add(
+        tag(ItemTags.LEG_ARMOR).add(
                 AncientAetherItems.VALKYRUM_LEGGINGS.get()
         );
-        tag(Tags.Items.ARMORS_BOOTS).add(
+        tag(ItemTags.FOOT_ARMOR).add(
                 AncientAetherItems.VALKYRUM_BOOTS.get()
         );
 

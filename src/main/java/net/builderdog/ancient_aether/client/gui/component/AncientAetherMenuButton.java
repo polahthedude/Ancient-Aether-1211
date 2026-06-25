@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.client.gui.component;
+package net.builderdog.ancient_aether.client.gui.component;
 
 import com.aetherteam.aether.mixin.mixins.client.accessor.ButtonAccessor;
 import com.mojang.blaze3d.systems.RenderSystem;

@@ -1,4 +1,4 @@
-﻿package net.builderdog.ancient_aether.client.renderer.entity.layers;
+package net.builderdog.ancient_aether.client.renderer.entity.layers;
 
 import net.builderdog.ancient_aether.AncientAether;
 import net.builderdog.ancient_aether.client.renderer.entity.model.MutatedAechorPlantModel;
